@@ -7,7 +7,7 @@
 | 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Complete — exact archive verified | 
 | 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Structural audit passed — semantic gate open |
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging verified — typed dataset pending |
-| 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics functions: five tests passed — solar geometry pending |
+| 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics and solar geometry: six tests passed — real-data integration pending |
 | 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype — synthetic CI passed; real reconciliation pending |
 | 08 | Baselines | development scores and common sample manifest | Pending |
 | 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
@@ -37,3 +37,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-11 WP07 independent regression addition: commit 44f072fc3bcf636e3106c4da182416bcfed16d97 adds spring/autumn DST transition tests for all 12 target horizons, lag alignment and rejection of local-time input. Push workflow lookup returned no runs at verification time; execution not confirmed. WP07 remains partial and WP04/WP05 gates remain open. No model fitting.
 
 2026-12-11 WP07: push workflow 48815336995 for 44f072f completed successfully; job 150089389096 feature-tests and unittest discovery step confirmed successful. This closes the outstanding synthetic CI check only. WP04 semantic review, WP05 typed reconciliation, WP06 solar geometry and real WP07 artifact remain open. No training authorized.
+
+2026-12-11 WP06 independent solar geometry extension: implementation 8130595, tests f05aa3a, documentation 50fece5. CI run 48824116905 / job 150120571809 logs independently checked: all six tests passed, including seasonal geometric elevation, timezone invariance and invalid coordinates. Approximate geometric elevation only; no observed sunshine inference. Station coordinate histories and real-data integration remain pending. WP04/WP05 gates preserved; no training.
