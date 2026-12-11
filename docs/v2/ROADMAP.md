@@ -7,8 +7,8 @@
 | 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Complete — exact archive verified | 
 | 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Structural audit passed — semantic gate open |
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging verified — typed dataset pending |
-| 06 | Meteorological knowledge | documented equations/rules and unit tests | Independent physics functions implemented — tests pending |
-| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Pending |
+| 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics functions: five tests passed — solar geometry pending |
+| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype implemented — synthetic tests pending |
 | 08 | Baselines | development scores and common sample manifest | Pending |
 | 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
 | 10 | Physics-guided ML | matched ablations, constraint tests | Pending |
@@ -29,3 +29,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-11: WP04 run 48795206742 passed two tests and reproduced 148769 core hours; schema and semantic findings documented. WP05 lossless staging started independently; semantic approval remains blocked, no model fitting.
 
 2026-12-11: WP05 staging run 48795698030 verified 298032 rows, 30 columns, exact source and Parquet reconciliation. WP06 independent functions started, no training or semantic gate override.
+
+2026-12-11: WP06 run 48796205871 passed five tests. WP07 core point-in-time prototype and synthetic tests implemented independently. No real-data training; WP04 semantic gate and WP05 typed reconciliation remain open.

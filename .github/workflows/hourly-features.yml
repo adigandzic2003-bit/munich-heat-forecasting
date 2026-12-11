@@ -1,0 +1,19 @@
+name: V2 hourly feature tests
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_features.py', 'tests/test_hourly_features.py', '.github/workflows/hourly-features.yml']
+permissions:
+  contents: read
+jobs:
+  feature-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==2.2.6
+      - run: python -m unittest discover -s tests -p test_hourly_features.py -v
