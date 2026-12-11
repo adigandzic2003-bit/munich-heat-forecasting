@@ -48,6 +48,7 @@ def build(root,manifest_path,out):
     pd.testing.assert_frame_equal(pd.read_parquet(p),result)
     (out/"reconciliation.json").write_text(json.dumps({"rows":len(result),"columns":list(result.columns),"sources":evidence,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"status":"staging_not_training_ready"},indent=2))
     audit_typed_core(result,out)
+    audit_feature_alignment(result,out)
     print("STAGING_VERIFIED",len(result),len(result.columns),flush=True)
 def audit_typed_core(staging,out):
     """Diagnostic conversion only. Preserve raw staging and do not authorize fitting."""
@@ -79,5 +80,32 @@ def audit_typed_core(staging,out):
         "status":"diagnostic_only_semantic_gate_open","counts":evidence,
         "sha256":hashlib.sha256(p.read_bytes()).hexdigest()},indent=2))
     print("CORE_TYPED_DIAGNOSTIC_VERIFIED",len(core),json.dumps(evidence),flush=True)
+
+def audit_feature_alignment(staging,out):
+    """WP07 diagnostic only: reconcile all horizons against raw reference grid."""
+    from hourly_features import typed_core, build_features, CORE
+    wide=typed_core(staging)
+    core=pd.read_parquet(out/"core_typed_diagnostic.parquet")
+    for field in CORE:
+        for station in ("03379","01262"):
+            expected=core.loc[core.station_id.eq(station)].set_index("reference_time_utc")[field]
+            pd.testing.assert_series_equal(wide[station+"_"+field],expected,check_names=False,check_freq=False)
+    evidence=[]
+    for delay in (1,2,6):
+        features,targets=build_features(wide,delay)
+        for field in CORE:
+            for station in ("03379","01262"):
+                pd.testing.assert_series_equal(features[f"{station}_{field}_lag0"],wide[f"{station}_{field}"].shift(delay),check_names=False)
+            for h in range(1,13):
+                label=targets[f"{field}_h{h:02d}"]
+                pd.testing.assert_series_equal(label,wide[f"03379_{field}"].shift(-h),check_names=False)
+                evidence.append({"delay":delay,"field":field,"horizon":h,"valid_labels":int(label.notna().sum())})
+        cut=len(wide)//2
+        changed=wide.copy()
+        changed.iloc[cut-delay+1:]=0
+        perturbed,_=build_features(changed,delay)
+        pd.testing.assert_frame_equal(features.iloc[:cut+1],perturbed.iloc[:cut+1])
+    (out/"feature_alignment_diagnostic.json").write_text(json.dumps({"status":"diagnostic_only_semantic_gate_open","checks":evidence},indent=2))
+    print("FEATURE_ALIGNMENT_DIAGNOSTIC_VERIFIED",len(evidence),flush=True)
 
 if __name__=="__main__": build(*(Path(x) for x in sys.argv[1:]))
