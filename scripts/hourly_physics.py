@@ -55,3 +55,32 @@ def plausibility_flags(temp_c, rh_pct, dew_c):
     if _finite(rh_pct) and not 0<=rh_pct<=100: flags.append("rh_outside_bounds")
     if _finite(temp_c) and _finite(dew_c) and dew_c>temp_c+1e-8: flags.append("dewpoint_above_temperature")
     return flags
+
+
+def solar_elevation_deg(timestamp, latitude_deg, longitude_deg):
+    """Approximate geometric solar elevation; aware timestamp, east-positive longitude.
+
+    NOAA fractional-year approximation. No refraction, terrain or cloud effects.
+    Intended as a deterministic feature, not an observed sunshine measurement.
+    """
+    from datetime import timezone
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("timezone-aware timestamp required")
+    if not (_finite(latitude_deg) and _finite(longitude_deg)):
+        raise ValueError("finite coordinates required")
+    if not -90 <= latitude_deg <= 90 or not -180 <= longitude_deg <= 180:
+        raise ValueError("coordinates out of range")
+    import calendar
+    t = timestamp.astimezone(timezone.utc)
+    hour = t.hour + t.minute / 60 + (t.second + t.microsecond / 1e6) / 3600
+    days = 366 if calendar.isleap(t.year) else 365
+    g = 2 * math.pi / days * (t.timetuple().tm_yday - 1 + (hour - 12) / 24)
+    eq = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                   - 0.014615 * math.cos(2*g) - 0.040849 * math.sin(2*g))
+    dec = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g)
+           - 0.006758 * math.cos(2*g) + 0.000907 * math.sin(2*g)
+           - 0.002697 * math.cos(3*g) + 0.00148 * math.sin(3*g))
+    angle = math.radians(((hour * 60 + eq + 4 * longitude_deg) % 1440) / 4 - 180)
+    lat = math.radians(latitude_deg)
+    sine = math.sin(lat)*math.sin(dec) + math.cos(lat)*math.cos(dec)*math.cos(angle)
+    return math.degrees(math.asin(max(-1., min(1., sine))))
