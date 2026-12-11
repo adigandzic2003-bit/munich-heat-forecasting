@@ -10,6 +10,8 @@ def make_feature_table(observations: pd.DataFrame, cfg: dict) -> tuple[pd.DataFr
     project_cfg = cfg["project"]
     lag = int(project_cfg["reporting_lag_days"])
     horizon = int(project_cfg["horizon_days"])
+    if lag < 1 or horizon < 1:
+        raise ValueError("Reporting lag and forecast horizon must be positive")
     primary = data_cfg["primary_station"]
     ids = list(data_cfg["stations"])
     if primary not in ids:
@@ -31,7 +33,7 @@ def make_feature_table(observations: pd.DataFrame, cfg: dict) -> tuple[pd.DataFr
     panel["hot_event"] = (panel["target_tmax_c"] >= float(project_cfg["hot_threshold_c"])).astype(float)
     panel.loc[panel["target_tmax_c"].isna(), "hot_event"] = np.nan
     # At issue time on D, observation D-1 is the newest assumed accessible daily record.
-    primary_lags = sorted({max(lag, int(x)) for x in data_cfg["primary_lags"]})
+    primary_lags = sorted({lag, *(max(lag, int(x)) for x in data_cfg["primary_lags"])})
     for d in primary_lags:
         panel[f"tmax_lag_{d}"] = target_values.shift(d)
     for window in data_cfg["rolling_days"]:

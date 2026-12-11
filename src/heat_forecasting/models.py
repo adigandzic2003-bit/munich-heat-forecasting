@@ -11,6 +11,18 @@ from .baselines import SeasonalClimatology, persistence_predict
 from .features import feature_columns
 
 
+def available_training_rows(history: pd.DataFrame, evaluation: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Only use target labels assumed available at the first evaluation origin."""
+    lag = int(cfg["project"]["reporting_lag_days"])
+    if lag < 1 or evaluation.empty:
+        raise ValueError("Positive reporting lag and nonempty evaluation required")
+    cutoff = pd.to_datetime(evaluation["forecast_origin"]).min() - pd.Timedelta(days=lag)
+    eligible = history.loc[pd.to_datetime(history["target_date"]) <= cutoff].copy()
+    if eligible.empty:
+        raise ValueError("No training labels available at first evaluation origin")
+    return eligible
+
+
 def chronological_splits(frame: pd.DataFrame, cfg: dict) -> dict[str, pd.DataFrame]:
     times = pd.to_datetime(frame["target_date"])
     train_end = pd.Timestamp(cfg["split"]["train_end"])
@@ -25,6 +37,8 @@ def chronological_splits(frame: pd.DataFrame, cfg: dict) -> dict[str, pd.DataFra
     }
     if any(part.empty for part in result.values()):
         raise ValueError("Chronological split produced an empty part; check date coverage")
+    result["train"] = available_training_rows(result["train"], result["validation"], cfg)
+    result["validation"] = available_training_rows(result["validation"], result["test"], cfg)
     return result
 
 
@@ -126,6 +140,7 @@ def expanding_backtest(frame: pd.DataFrame, cfg: dict, regressor_params: dict) -
         valid = frame.loc[(dates > pd.Timestamp(fold["train_end"])) & (dates <= pd.Timestamp(fold["validation_end"]))]
         if train.empty or valid.empty:
             continue
+        train = available_training_rows(train, valid, cfg)
         clf = regression_model(regressor_params, seed).fit(train[features], train["target_tmax_c"])
         methods = {
             "persistence": persistence_predict(valid, reporting_lag_days=int(cfg["project"]["reporting_lag_days"])),
