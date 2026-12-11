@@ -44,3 +44,12 @@ class TestFeatures(unittest.TestCase):
         self.assertEqual(w["01262_RF_TU"].iloc[0],55)
         x.loc[0,"air_temperature__TT_TU"]="bad"
         with self.assertRaises(ValueError): typed_core(x)
+    def test_dst_utc_alignment(self):
+        for start in ("2020-03-28","2020-10-24"):
+            w=self.w.copy()
+            w.index=pd.date_range(start,periods=len(w),freq="h",tz="UTC")
+            f,y=build_features(w,2)
+            for h in range(1,13):
+                self.assertEqual(y.iloc[50][f"TT_TU_h{h:02d}"],w.iloc[50+h]["03379_TT_TU"])
+            self.assertEqual(f.iloc[50]["03379_TT_TU_lag0"],w.iloc[48]["03379_TT_TU"])
+            self.assertRaises(ValueError,build_features,w.tz_convert("Europe/Berlin"),2)
