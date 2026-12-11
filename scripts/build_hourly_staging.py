@@ -47,5 +47,37 @@ def build(root,manifest_path,out):
     result.to_parquet(p,index=False)
     pd.testing.assert_frame_equal(pd.read_parquet(p),result)
     (out/"reconciliation.json").write_text(json.dumps({"rows":len(result),"columns":list(result.columns),"sources":evidence,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"status":"staging_not_training_ready"},indent=2))
+    audit_typed_core(result,out)
     print("STAGING_VERIFIED",len(result),len(result.columns),flush=True)
+def audit_typed_core(staging,out):
+    """Diagnostic conversion only. Preserve raw staging and do not authorize fitting."""
+    core=staging[["station_id","reference_time_utc","air_temperature__row_present"]].copy()
+    evidence=[]
+    for field,lo,hi in (("TT_TU",-40,50),("RF_TU",0,100)):
+        raw=staging["air_temperature__"+field]
+        present=core["air_temperature__row_present"]
+        if raw[~present].notna().any() or raw[present].isna().any():
+            raise ValueError("source presence mismatch: "+field)
+        numeric=pd.to_numeric(raw,errors="raise").astype("float64")
+        sentinel=numeric.eq(-999)
+        typed=numeric.mask(sentinel)
+        if not typed.isna().eq(~present|sentinel).all():
+            raise ValueError("unaccounted missing values: "+field)
+        if (~typed.dropna().between(lo,hi)).any():
+            raise ValueError("outside diagnostic domain: "+field)
+        core[field]=typed
+        for station in core.station_id.unique():
+            mask=core.station_id.eq(station)
+            evidence.append({"station":station,"field":field,
+                "rows":int(mask.sum()),"absent_rows":int((mask&~present).sum()),
+                "sentinel_rows":int((mask&sentinel).sum()),
+                "valid_rows":int((mask&typed.notna()).sum())})
+    p=out/"core_typed_diagnostic.parquet"
+    core.to_parquet(p,index=False)
+    pd.testing.assert_frame_equal(pd.read_parquet(p),core)
+    (out/"core_typed_reconciliation.json").write_text(json.dumps({
+        "status":"diagnostic_only_semantic_gate_open","counts":evidence,
+        "sha256":hashlib.sha256(p.read_bytes()).hexdigest()},indent=2))
+    print("CORE_TYPED_DIAGNOSTIC_VERIFIED",len(core),json.dumps(evidence),flush=True)
+
 if __name__=="__main__": build(*(Path(x) for x in sys.argv[1:]))
