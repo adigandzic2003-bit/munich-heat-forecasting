@@ -6,9 +6,9 @@ from heat_forecasting.baselines import SeasonalClimatology
 
 
 def test_date_based_split_uses_target_date():
-    frame = pd.DataFrame({'target_date': pd.to_datetime(['2019-12-31', '2020-01-01', '2023-01-01']),
-                          'forecast_origin': pd.to_datetime(['2019-12-30', '2019-12-31', '2022-12-31'])})
-    cfg = {'split': {'train_end': '2019-12-31', 'validation_end': '2022-12-31', 'test_end': '2025-12-31'}}
+    frame = pd.DataFrame({'target_date': pd.to_datetime(['2019-12-30', '2020-01-01', '2023-01-01']),
+                          'forecast_origin': pd.to_datetime(['2019-12-29', '2019-12-31', '2022-12-31'])})
+    cfg = {'project': {'reporting_lag_days': 1}, 'split': {'train_end': '2019-12-31', 'validation_end': '2022-12-31', 'test_end': '2025-12-31'}}
     parts = chronological_splits(frame, cfg)
     assert [len(parts[n]) for n in ['train', 'validation', 'test']] == [1, 1, 1]
 
