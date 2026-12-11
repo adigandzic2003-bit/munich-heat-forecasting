@@ -3,8 +3,8 @@
 | WP | Package | Acceptance evidence | Status |
 |---|---|---|---|
 | 01 | Research design & repository setup | isolated branch, design, config, ledger | Complete (documentation only) |
-| 02 | Hourly feasibility | station/group archive availability, actual coverage and schema report | Next |
-| 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Pending |
+| 02 | Hourly feasibility | station/group archive availability, actual coverage and schema report | Complete — feasibility only |
+| 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | In progress — archive workflow | 
 | 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Pending |
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Pending |
 | 06 | Meteorological knowledge | documented equations/rules and unit tests | Pending |
@@ -21,3 +21,5 @@
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
 
 2026-12-11: WP01 established from audit branch c0bbdc0; main and archive untouched. No new data acquired or model executed. Config is a design contract, not executable yet.
+
+2026-12-11: WP02 run 48793353771 succeeded, 14/14 ZIPs inspected, 148769/149016 common core hours. No duplicate keys; sunshine and wind gaps require WP04. Exact source manifest frozen; WP03 acquisition pending verification of archive branch. No training.

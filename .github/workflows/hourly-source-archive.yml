@@ -1,0 +1,36 @@
+name: V2 hourly source archive
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/archive_hourly_sources.py', 'docs/v2/hourly_source_manifest.json', '.github/workflows/hourly-source-archive.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/archive_hourly_sources.py docs/v2/hourly_source_manifest.json hourly_snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hourly-source-snapshot
+          path: hourly_snapshot/
+      - name: Persist immutable source snapshot on separate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=archive/dwd-hourly-2026-12-11
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            echo "Archive branch already exists; refusing overwrite"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "$branch"
+          mkdir -p research-archive/2026-12-11/hourly
+          mv hourly_snapshot/raw hourly_snapshot/manifest.json research-archive/2026-12-11/hourly/
+          git add -f research-archive/2026-12-11/hourly
+          git commit -m "archive: preserve exact WP02 DWD hourly source ZIPs"
+          git push origin "HEAD:refs/heads/$branch"

@@ -1,0 +1,1050 @@
+{
+  "source_run": 48793353771,
+  "source_job": 150011943102,
+  "source_commit": "adf0725e633bc3ae32c5bf910a86d3c4088e507c",
+  "expected_hours": 149016,
+  "core_common_hours": 148769,
+  "archives": [
+    {
+      "group": "air_temperature",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_TU_03379_19970701_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_03379_19970701_20251231_hist.zip",
+      "bytes": 1364664,
+      "sha256": "c1386fc0637eb4db10455a7b1daf8b84132f23910c0fe922cf1a2127d9029377",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_9",
+        "TT_TU",
+        "RF_TU",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_tu_stunde_03379.html",
+        "Metadaten_Parameter_tu_stunde_03379.txt",
+        "Metadaten_Geraete_Lufttemperatur_03379.html",
+        "Metadaten_Geraete_Lufttemperatur_03379.txt",
+        "Metadaten_Geraete_Rel_Feuchte_03379.html",
+        "Metadaten_Geraete_Rel_Feuchte_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19970701_20251231.html",
+        "Metadaten_Fehldaten_03379_19970701_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19970701_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 149015,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "TT_TU": {
+          "numeric": 148916,
+          "sentinel": 99,
+          "valid_unique": 148916,
+          "coverage": 0.999329,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8760,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8780,
+            "2025": 8688
+          }
+        },
+        "RF_TU": {
+          "numeric": 148883,
+          "sentinel": 132,
+          "valid_unique": 148883,
+          "coverage": 0.999107,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8760,
+            "2017": 8760,
+            "2018": 8757,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8735,
+            "2023": 8755,
+            "2024": 8780,
+            "2025": 8688
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "air_temperature",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_TU_01262_19920517_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_01262_19920517_20251231_hist.zip",
+      "bytes": 1614542,
+      "sha256": "56d09edceb3c118087a1176860cfa0a4b5cb8cb207b0ad6cd969b53aea5a4eb9",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_9",
+        "TT_TU",
+        "RF_TU",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_tu_stunde_01262.html",
+        "Metadaten_Parameter_tu_stunde_01262.txt",
+        "Metadaten_Geraete_Lufttemperatur_01262.html",
+        "Metadaten_Geraete_Lufttemperatur_01262.txt",
+        "Metadaten_Geraete_Rel_Feuchte_01262.html",
+        "Metadaten_Geraete_Rel_Feuchte_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920517_20251231.html",
+        "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920517_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 149016,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "TT_TU": {
+          "numeric": 148902,
+          "sentinel": 114,
+          "valid_unique": 148902,
+          "coverage": 0.999235,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8646
+          }
+        },
+        "RF_TU": {
+          "numeric": 148902,
+          "sentinel": 114,
+          "valid_unique": 148902,
+          "coverage": 0.999235,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8646
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "pressure",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_P0_03379_19790101_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/pressure/historical/stundenwerte_P0_03379_19790101_20251231_hist.zip",
+      "bytes": 2102710,
+      "sha256": "ca55cb3f8c320f53883ce3a604fc61c59c687d5057e7a069ed910b1777c32bd4",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "P",
+        "P0",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Geraete_Luftdruck_Stationshoehe_03379.html",
+        "Metadaten_Geraete_Luftdruck_Stationshoehe_03379.txt",
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_p0_stunde_03379.html",
+        "Metadaten_Parameter_p0_stunde_03379.txt",
+        "Metadaten_Geraete_Luftdruck_Reduziert_03379.html",
+        "Metadaten_Geraete_Luftdruck_Reduziert_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19790101_20251231.html",
+        "Metadaten_Fehldaten_03379_19790101_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19790101_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 149015,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "P": {
+          "numeric": 148913,
+          "sentinel": 102,
+          "valid_unique": 148913,
+          "coverage": 0.999309,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8760,
+            "2017": 8760,
+            "2018": 8757,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8780,
+            "2025": 8688
+          }
+        },
+        "P0": {
+          "numeric": 148929,
+          "sentinel": 86,
+          "valid_unique": 148929,
+          "coverage": 0.999416,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8772,
+            "2017": 8760,
+            "2018": 8757,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8688
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "pressure",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_P0_01262_19920517_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/pressure/historical/stundenwerte_P0_01262_19920517_20251231_hist.zip",
+      "bytes": 1756308,
+      "sha256": "1d1b9708e362e9af20562b89d8cf066d4469bf0eec32853f5078110de928d173",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "P",
+        "P0",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Geraete_Luftdruck_Stationshoehe_01262.html",
+        "Metadaten_Geraete_Luftdruck_Stationshoehe_01262.txt",
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_p0_stunde_01262.html",
+        "Metadaten_Parameter_p0_stunde_01262.txt",
+        "Metadaten_Geraete_Luftdruck_Reduziert_01262.html",
+        "Metadaten_Geraete_Luftdruck_Reduziert_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920517_20251231.html",
+        "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920517_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 149016,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "P": {
+          "numeric": 148895,
+          "sentinel": 121,
+          "valid_unique": 148895,
+          "coverage": 0.999188,
+          "by_year": {
+            "2009": 8753,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8646
+          }
+        },
+        "P0": {
+          "numeric": 148895,
+          "sentinel": 121,
+          "valid_unique": 148895,
+          "coverage": 0.999188,
+          "by_year": {
+            "2009": 8753,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8646
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "wind",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_FF_03379_19850101_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/stundenwerte_FF_03379_19850101_20251231_hist.zip",
+      "bytes": 1707987,
+      "sha256": "68bcc5b6b3cb381332c3a24923a95037e152a312aefcf47adfe6dcfe6b68d5c2",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_3",
+        "F",
+        "D",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_ff_stunde_03379.html",
+        "Metadaten_Parameter_ff_stunde_03379.txt",
+        "Metadaten_Geraete_Windgeschwindigkeit_03379.html",
+        "Metadaten_Geraete_Windgeschwindigkeit_03379.txt",
+        "Metadaten_Geraete_Windrichtung_03379.html",
+        "Metadaten_Geraete_Windrichtung_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19850101_20251231.html",
+        "Metadaten_Fehldaten_03379_19850101_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19850101_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 147695,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "F": {
+          "numeric": 147683,
+          "sentinel": 12,
+          "valid_unique": 147683,
+          "coverage": 0.991055,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8782,
+            "2013": 8756,
+            "2014": 8756,
+            "2015": 7551,
+            "2016": 8761,
+            "2017": 8760,
+            "2018": 8758,
+            "2019": 8760,
+            "2020": 8775,
+            "2021": 8757,
+            "2022": 8760,
+            "2023": 8759,
+            "2024": 8781,
+            "2025": 8687
+          }
+        },
+        "D": {
+          "numeric": 144541,
+          "sentinel": 3154,
+          "valid_unique": 144541,
+          "coverage": 0.96997,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8756,
+            "2014": 8756,
+            "2015": 7551,
+            "2016": 8764,
+            "2017": 5606,
+            "2018": 8758,
+            "2019": 8760,
+            "2020": 8778,
+            "2021": 8758,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8781,
+            "2025": 8689
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "wind",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_FF_01262_19920519_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/stundenwerte_FF_01262_19920519_20251231_hist.zip",
+      "bytes": 1438855,
+      "sha256": "99c22f3f752d6ddebe1f84c56e2c7c2f98c052cb23ab00e84d9154ded1877ae2",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_3",
+        "F",
+        "D",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_ff_stunde_01262.html",
+        "Metadaten_Parameter_ff_stunde_01262.txt",
+        "Metadaten_Geraete_Windgeschwindigkeit_01262.html",
+        "Metadaten_Geraete_Windgeschwindigkeit_01262.txt",
+        "Metadaten_Geraete_Windrichtung_01262.html",
+        "Metadaten_Geraete_Windrichtung_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920519_20251231.html",
+        "Metadaten_Fehldaten_01262_19920519_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920519_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 148888,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "F": {
+          "numeric": 148510,
+          "sentinel": 378,
+          "valid_unique": 148510,
+          "coverage": 0.996604,
+          "by_year": {
+            "2009": 8754,
+            "2010": 8760,
+            "2011": 8708,
+            "2012": 8768,
+            "2013": 8748,
+            "2014": 8744,
+            "2015": 8751,
+            "2016": 8726,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8547,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8636
+          }
+        },
+        "D": {
+          "numeric": 148888,
+          "valid_unique": 148888,
+          "coverage": 0.999141,
+          "by_year": {
+            "2009": 8760,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8753,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8784,
+            "2025": 8639
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "sun",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_SD_03379_19850101_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/sun/historical/stundenwerte_SD_03379_19850101_20251231_hist.zip",
+      "bytes": 850509,
+      "sha256": "7cf6596afdf1b2609eaac14632f8c3294e7d45e0144858ff82c409d7dd758d2f",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_7",
+        "SD_SO",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_sd_stunde_03379.html",
+        "Metadaten_Parameter_sd_stunde_03379.txt",
+        "Metadaten_Geraete_Stundensumme_Sonnenschein_03379.html",
+        "Metadaten_Geraete_Stundensumme_Sonnenschein_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19850101_20251231.html",
+        "Metadaten_Fehldaten_03379_19850101_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19850101_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 111312,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "SD_SO": {
+          "numeric": 111312,
+          "valid_unique": 111312,
+          "coverage": 0.74698,
+          "by_year": {
+            "2009": 6570,
+            "2010": 6570,
+            "2011": 6570,
+            "2012": 6588,
+            "2013": 6570,
+            "2014": 6382,
+            "2015": 6570,
+            "2016": 6561,
+            "2017": 6570,
+            "2018": 6565,
+            "2019": 6570,
+            "2020": 6566,
+            "2021": 6438,
+            "2022": 6562,
+            "2023": 6570,
+            "2024": 6588,
+            "2025": 6502
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "sun",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_SD_01262_19920519_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/sun/historical/stundenwerte_SD_01262_19920519_20251231_hist.zip",
+      "bytes": 714848,
+      "sha256": "95dbf8bed001364e8fa6f41958c43fd31fa45941909928ad5acd66d8322627a1",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_7",
+        "SD_SO",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_sd_stunde_01262.html",
+        "Metadaten_Parameter_sd_stunde_01262.txt",
+        "Metadaten_Geraete_Stundensumme_Sonnenschein_01262.html",
+        "Metadaten_Geraete_Stundensumme_Sonnenschein_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920519_20251231.html",
+        "Metadaten_Fehldaten_01262_19920519_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920519_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 111295,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "SD_SO": {
+          "numeric": 111295,
+          "valid_unique": 111295,
+          "coverage": 0.746866,
+          "by_year": {
+            "2009": 6570,
+            "2010": 6566,
+            "2011": 6552,
+            "2012": 6588,
+            "2013": 6570,
+            "2014": 6512,
+            "2015": 6528,
+            "2016": 6571,
+            "2017": 6566,
+            "2018": 6535,
+            "2019": 6570,
+            "2020": 6566,
+            "2021": 6568,
+            "2022": 6457,
+            "2023": 6570,
+            "2024": 6517,
+            "2025": 6489
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "precipitation",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_RR_03379_19970707_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/historical/stundenwerte_RR_03379_19970707_20251231_hist.zip",
+      "bytes": 824112,
+      "sha256": "a7002c3b7627259694fc3f817c590cbdfd5dbdcfb9413bed01fb83eceddd790e",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "R1",
+        "RS_IND",
+        "WRTR",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_rr_stunde_03379.html",
+        "Metadaten_Parameter_rr_stunde_03379.txt",
+        "Metadaten_Geraete_Niederschlag_Gefallen_Ind_03379.html",
+        "Metadaten_Geraete_Niederschlag_Gefallen_Ind_03379.txt",
+        "Metadaten_Geraete_Niederschlagsform_03379.html",
+        "Metadaten_Geraete_Niederschlagsform_03379.txt",
+        "Metadaten_Geraete_Niederschlagshoehe_03379.html",
+        "Metadaten_Geraete_Niederschlagshoehe_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19970707_20251231.html",
+        "Metadaten_Fehldaten_03379_19970707_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19970707_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 148939,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "R1": {
+          "numeric": 148780,
+          "sentinel": 159,
+          "valid_unique": 148780,
+          "coverage": 0.998416,
+          "by_year": {
+            "2009": 8757,
+            "2010": 8760,
+            "2011": 8760,
+            "2012": 8784,
+            "2013": 8731,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8783,
+            "2017": 8760,
+            "2018": 8626,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8760,
+            "2023": 8759,
+            "2024": 8784,
+            "2025": 8692
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "precipitation",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_RR_01262_19950901_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/historical/stundenwerte_RR_01262_19950901_20251231_hist.zip",
+      "bytes": 803531,
+      "sha256": "5b0870ade938d88b9e124ad8fac021f0e96584042a0effc89a7ec35a6085c46c",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "R1",
+        "RS_IND",
+        "WRTR",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_rr_stunde_01262.html",
+        "Metadaten_Parameter_rr_stunde_01262.txt",
+        "Metadaten_Geraete_Niederschlag_Gefallen_Ind_01262.html",
+        "Metadaten_Geraete_Niederschlag_Gefallen_Ind_01262.txt",
+        "Metadaten_Geraete_Niederschlagsform_01262.html",
+        "Metadaten_Geraete_Niederschlagsform_01262.txt",
+        "Metadaten_Geraete_Niederschlagshoehe_01262.html",
+        "Metadaten_Geraete_Niederschlagshoehe_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19950901_20251231.html",
+        "Metadaten_Fehldaten_01262_19950901_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19950901_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 149013,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "R1": {
+          "numeric": 148704,
+          "sentinel": 309,
+          "valid_unique": 148704,
+          "coverage": 0.997906,
+          "by_year": {
+            "2009": 8741,
+            "2010": 8760,
+            "2011": 8759,
+            "2012": 8784,
+            "2013": 8681,
+            "2014": 8753,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8784,
+            "2021": 8760,
+            "2022": 8724,
+            "2023": 8667,
+            "2024": 8784,
+            "2025": 8683
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "cloudiness",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_N_03379_19790101_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/cloudiness/historical/stundenwerte_N_03379_19790101_20251231_hist.zip",
+      "bytes": 1107210,
+      "sha256": "0faa6206587c7d7d252a99b39525788ac1cc114a48836de73cb749475eeee8b0",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "V_N_I",
+        "V_N",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_n_stunde_03379.html",
+        "Metadaten_Parameter_n_stunde_03379.txt",
+        "Metadaten_Geraete_Gesamt_Bedeckungsgrad_03379.html",
+        "Metadaten_Geraete_Gesamt_Bedeckungsgrad_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19790101_20251231.html",
+        "Metadaten_Fehldaten_03379_19790101_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19790101_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 147590,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "V_N": {
+          "numeric": 147590,
+          "valid_unique": 147590,
+          "coverage": 0.990431,
+          "by_year": {
+            "2009": 8030,
+            "2010": 8721,
+            "2011": 8704,
+            "2012": 8712,
+            "2013": 8744,
+            "2014": 8742,
+            "2015": 8758,
+            "2016": 8713,
+            "2017": 8690,
+            "2018": 8652,
+            "2019": 8691,
+            "2020": 8759,
+            "2021": 8759,
+            "2022": 8744,
+            "2023": 8705,
+            "2024": 8779,
+            "2025": 8687
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "cloudiness",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_N_01262_19920517_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/cloudiness/historical/stundenwerte_N_01262_19920517_20251231_hist.zip",
+      "bytes": 906620,
+      "sha256": "53235459580f63a5f302d93096789d737118a4352c4e12027d8ca65f534a40ac",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "V_N_I",
+        "V_N",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_n_stunde_01262.html",
+        "Metadaten_Parameter_n_stunde_01262.txt",
+        "Metadaten_Geraete_Gesamt_Bedeckungsgrad_01262.html",
+        "Metadaten_Geraete_Gesamt_Bedeckungsgrad_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920517_20251231.html",
+        "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920517_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 148878,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "V_N": {
+          "numeric": 148878,
+          "valid_unique": 148878,
+          "coverage": 0.999074,
+          "by_year": {
+            "2009": 8759,
+            "2010": 8760,
+            "2011": 8758,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8759,
+            "2020": 8776,
+            "2021": 8758,
+            "2022": 8760,
+            "2023": 8760,
+            "2024": 8781,
+            "2025": 8639
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "weather_phenomena",
+      "station": "03379",
+      "catalog_matches": [
+        "stundenwerte_WW_03379_19790101_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/weather_phenomena/historical/stundenwerte_WW_03379_19790101_20251231_hist.zip",
+      "bytes": 1319519,
+      "sha256": "dc47a8e6cf030b15c3664c61ae2d69c8769ff3d351eee06aad01b4adbca254e6",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "WW",
+        "WW_Text",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_03379.html",
+        "Metadaten_Stationsname_Betreibername_03379.txt",
+        "Metadaten_Parameter_ww_stunde_03379.html",
+        "Metadaten_Parameter_ww_stunde_03379.txt",
+        "Metadaten_Geographie_03379.txt",
+        "Metadaten_Fehldaten_03379_19790101_20251231.html",
+        "Metadaten_Fehldaten_03379_19790101_20251231.txt",
+        "Metadaten_Fehlwerte_03379_19790101_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 147202,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "WW": {
+          "numeric": 147202,
+          "valid_unique": 147202,
+          "coverage": 0.987827,
+          "by_year": {
+            "2009": 7310,
+            "2010": 8647,
+            "2011": 8749,
+            "2012": 8784,
+            "2013": 8758,
+            "2014": 8739,
+            "2015": 8745,
+            "2016": 8757,
+            "2017": 8748,
+            "2018": 8753,
+            "2019": 8757,
+            "2020": 8778,
+            "2021": 8712,
+            "2022": 8759,
+            "2023": 8759,
+            "2024": 8781,
+            "2025": 8666
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    },
+    {
+      "group": "weather_phenomena",
+      "station": "01262",
+      "catalog_matches": [
+        "stundenwerte_WW_01262_19920517_20251231_hist.zip"
+      ],
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/weather_phenomena/historical/stundenwerte_WW_01262_19920517_20251231_hist.zip",
+      "bytes": 1208324,
+      "sha256": "1043053a8b86e9fe4da548bc67661adaf93a760812f52ce51f167e77a0155948",
+      "columns": [
+        "STATIONS_ID",
+        "MESS_DATUM",
+        "QN_8",
+        "WW",
+        "WW_Text",
+        "eor"
+      ],
+      "metadata_files": [
+        "Metadaten_Stationsname_Betreibername_01262.html",
+        "Metadaten_Stationsname_Betreibername_01262.txt",
+        "Metadaten_Parameter_ww_stunde_01262.html",
+        "Metadaten_Parameter_ww_stunde_01262.txt",
+        "Metadaten_Geographie_01262.txt",
+        "Metadaten_Fehldaten_01262_19920517_20251231.html",
+        "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "Metadaten_Fehlwerte_01262_19920517_20251231.txt"
+      ],
+      "expected_hours": 149016,
+      "unique_hours": 148659,
+      "duplicate_rows": 0,
+      "invalid_keys": {},
+      "variables": {
+        "WW": {
+          "numeric": 148659,
+          "valid_unique": 148659,
+          "coverage": 0.997604,
+          "by_year": {
+            "2009": 8758,
+            "2010": 8760,
+            "2011": 8759,
+            "2012": 8784,
+            "2013": 8760,
+            "2014": 8760,
+            "2015": 8760,
+            "2016": 8784,
+            "2017": 8760,
+            "2018": 8760,
+            "2019": 8760,
+            "2020": 8776,
+            "2021": 8759,
+            "2022": 8755,
+            "2023": 8665,
+            "2024": 8779,
+            "2025": 8520
+          }
+        }
+      },
+      "missing_expected_columns": [],
+      "status": "inspected"
+    }
+  ]
+}

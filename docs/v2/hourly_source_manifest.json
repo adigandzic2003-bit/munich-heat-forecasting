@@ -1,0 +1,103 @@
+{
+  "source_run": 48793353771,
+  "archives": [
+    {
+      "station": "03379",
+      "group": "air_temperature",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_03379_19970701_20251231_hist.zip",
+      "bytes": 1364664,
+      "sha256": "c1386fc0637eb4db10455a7b1daf8b84132f23910c0fe922cf1a2127d9029377"
+    },
+    {
+      "station": "01262",
+      "group": "air_temperature",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_01262_19920517_20251231_hist.zip",
+      "bytes": 1614542,
+      "sha256": "56d09edceb3c118087a1176860cfa0a4b5cb8cb207b0ad6cd969b53aea5a4eb9"
+    },
+    {
+      "station": "03379",
+      "group": "pressure",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/pressure/historical/stundenwerte_P0_03379_19790101_20251231_hist.zip",
+      "bytes": 2102710,
+      "sha256": "ca55cb3f8c320f53883ce3a604fc61c59c687d5057e7a069ed910b1777c32bd4"
+    },
+    {
+      "station": "01262",
+      "group": "pressure",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/pressure/historical/stundenwerte_P0_01262_19920517_20251231_hist.zip",
+      "bytes": 1756308,
+      "sha256": "1d1b9708e362e9af20562b89d8cf066d4469bf0eec32853f5078110de928d173"
+    },
+    {
+      "station": "03379",
+      "group": "wind",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/stundenwerte_FF_03379_19850101_20251231_hist.zip",
+      "bytes": 1707987,
+      "sha256": "68bcc5b6b3cb381332c3a24923a95037e152a312aefcf47adfe6dcfe6b68d5c2"
+    },
+    {
+      "station": "01262",
+      "group": "wind",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/stundenwerte_FF_01262_19920519_20251231_hist.zip",
+      "bytes": 1438855,
+      "sha256": "99c22f3f752d6ddebe1f84c56e2c7c2f98c052cb23ab00e84d9154ded1877ae2"
+    },
+    {
+      "station": "03379",
+      "group": "sun",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/sun/historical/stundenwerte_SD_03379_19850101_20251231_hist.zip",
+      "bytes": 850509,
+      "sha256": "7cf6596afdf1b2609eaac14632f8c3294e7d45e0144858ff82c409d7dd758d2f"
+    },
+    {
+      "station": "01262",
+      "group": "sun",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/sun/historical/stundenwerte_SD_01262_19920519_20251231_hist.zip",
+      "bytes": 714848,
+      "sha256": "95dbf8bed001364e8fa6f41958c43fd31fa45941909928ad5acd66d8322627a1"
+    },
+    {
+      "station": "03379",
+      "group": "precipitation",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/historical/stundenwerte_RR_03379_19970707_20251231_hist.zip",
+      "bytes": 824112,
+      "sha256": "a7002c3b7627259694fc3f817c590cbdfd5dbdcfb9413bed01fb83eceddd790e"
+    },
+    {
+      "station": "01262",
+      "group": "precipitation",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/historical/stundenwerte_RR_01262_19950901_20251231_hist.zip",
+      "bytes": 803531,
+      "sha256": "5b0870ade938d88b9e124ad8fac021f0e96584042a0effc89a7ec35a6085c46c"
+    },
+    {
+      "station": "03379",
+      "group": "cloudiness",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/cloudiness/historical/stundenwerte_N_03379_19790101_20251231_hist.zip",
+      "bytes": 1107210,
+      "sha256": "0faa6206587c7d7d252a99b39525788ac1cc114a48836de73cb749475eeee8b0"
+    },
+    {
+      "station": "01262",
+      "group": "cloudiness",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/cloudiness/historical/stundenwerte_N_01262_19920517_20251231_hist.zip",
+      "bytes": 906620,
+      "sha256": "53235459580f63a5f302d93096789d737118a4352c4e12027d8ca65f534a40ac"
+    },
+    {
+      "station": "03379",
+      "group": "weather_phenomena",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/weather_phenomena/historical/stundenwerte_WW_03379_19790101_20251231_hist.zip",
+      "bytes": 1319519,
+      "sha256": "dc47a8e6cf030b15c3664c61ae2d69c8769ff3d351eee06aad01b4adbca254e6"
+    },
+    {
+      "station": "01262",
+      "group": "weather_phenomena",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/weather_phenomena/historical/stundenwerte_WW_01262_19920517_20251231_hist.zip",
+      "bytes": 1208324,
+      "sha256": "1043053a8b86e9fe4da548bc67661adaf93a760812f52ce51f167e77a0155948"
+    }
+  ]
+}
