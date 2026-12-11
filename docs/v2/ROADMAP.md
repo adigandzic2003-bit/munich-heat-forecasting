@@ -1,0 +1,23 @@
+# V2 implementation roadmap and progress ledger
+
+| WP | Package | Acceptance evidence | Status |
+|---|---|---|---|
+| 01 | Research design & repository setup | isolated branch, design, config, ledger | Complete (documentation only) |
+| 02 | Hourly feasibility | station/group archive availability, actual coverage and schema report | Next |
+| 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Pending |
+| 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Pending |
+| 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Pending |
+| 06 | Meteorological knowledge | documented equations/rules and unit tests | Pending |
+| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Pending |
+| 08 | Baselines | development scores and common sample manifest | Pending |
+| 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
+| 10 | Physics-guided ML | matched ablations, constraint tests | Pending |
+| 11 | Scientific evaluation | per-horizon metrics, uncertainty, calibration, limitations | Pending |
+| 12 | Live DWD integration | observed freshness, source delay, missing-data behavior | Pending |
+| 13 | Inference/API | versioned forecast schema and tests | Pending |
+| 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Pending |
+| 15 | Acceptance/report | end-to-end verification and handoff | Pending |
+
+Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
+
+2026-12-11: WP01 established from audit branch c0bbdc0; main and archive untouched. No new data acquired or model executed. Config is a design contract, not executable yet.

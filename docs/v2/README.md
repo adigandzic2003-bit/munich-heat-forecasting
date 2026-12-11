@@ -1,0 +1,21 @@
+# V2 — Munich hourly weather forecasting
+
+Status: WP01 design approved by project owner; course-scope approval not yet confirmed. No hourly empirical claims. V1 and original DWD archive remain separate and immutable for comparison.
+
+## Research question
+How accurately can local historical and recent weather observations predict Munich-Stadt weather at hourly lead times 1–12, and what incremental skill and physical consistency are gained from airport observations and meteorological guidance relative to simple baselines?
+
+## Scope
+Target 03379 Munich-Stadt; auxiliary 01262 Munich Airport. Exclude 05404 Weihenstephan from primary V2 (documented daily missingness, not a result-based selection; hourly quality still unknown). Candidate coverage 2009–2025; finalize using source coverage and development-period quality, never test skill. Exclude soil temperature. Core outputs: temperature, relative humidity, wind speed/direction, precipitation occurrence probability; cloud/weather condition optional only with verified labels. Pressure, sunshine, precipitation and cloud cover as candidate inputs subject to audit. No GPU or numerical atmosphere simulator. MOSMIX optional only with historical forecast vintages. Website experimental, not official warning service.
+
+## Architecture and data contract
+Raw historical ZIPs and recent DWD observations -> hash manifest -> variable-specific schema and station-hour quality audit -> UTC Parquet station-hour records -> point-in-time features -> direct horizon-specific estimators -> physical consistency -> versioned forecast JSON/API -> dashboard. Keep V2 code under src/heat_forecasting/hourly/, config under configs/hourly_v2.yaml, data and outputs under isolated V2 roots. Do not mix V1 outputs. No database needed initially.
+Measurement timestamp, interval start/end, available_at, issue_time, valid_time distinct. Hourly timestamp conventions must be checked against official dataset metadata, including historical changes. Use UTC internally, Europe/Berlin display. A feature must have ended and been available by issue_time. If actual historical availability is unavailable, explicitly label retrospective scenario and test conservative delays; no operational skill claim. Store per-variable provenance and missingness; no silent forward/back filling.
+
+## Evaluation contract
+Provisional development windows 2009–2019 train, 2020–2022 validation, 2023–2025 retrospective diagnostic test. The original V1 test has been inspected; do not describe overlapping periods as wholly untouched. Freeze V2 protocol before examining hourly holdout outcomes; changes after viewing are exploratory. Reserve future prospective data for independent confirmation. Split by issue time and require all fit/selection labels available before next evaluation issuance, including 12h horizon and reporting delay. No random split. Compare on shared valid issue/target pairs per horizon. Train-only imputation/scaling. Fixed simple persistence and hour-of-year climatology, Ridge/logistic, Random Forest and histogram gradient boosting. Start with temperature and humidity; gate additional outputs independently. Use paired ablations: local vs local+airport, standard vs meteorological features, raw vs constrained outputs. Report MAE/RMSE per horizon, circular wind error, precipitation Brier/PR metrics and calibration, paired block uncertainty, availability and coverage. Do not claim improvement over daily V1 on different targets.
+Physical constraints: bounded RH, nonnegative wind/precipitation, circular wind direction, daylight-consistent sunshine. Derive dewpoint consistently; unusual weather not automatically invalid. Rain/snow distinction requires appropriate observed labels and atmospheric information. Evaluate constraint violations before/after correction and skill tradeoff.
+
+## Acceptance
+No training until archive availability, integrity, variable semantics, and common coverage audited. Candidate sources and dates are not verified. Live service requires freshness checks, safe stale/missing fallback, explicit issue/valid timestamps, model version, units and uncertainty. Dashboard must not fabricate condition icons or hide stale data.
+See ../HOURLY_FORECAST_RESEARCH_TRANSITION.md and ../INDEPENDENT_ARCHITECTURE_AUDIT_2026-12-11.md.

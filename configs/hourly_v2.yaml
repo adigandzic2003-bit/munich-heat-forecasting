@@ -1,0 +1,32 @@
+# WP01 design configuration; not yet consumed by an implemented pipeline.
+version: 2
+status: proposed_pending_data_audit
+stations:
+  '03379': {name: München-Stadt, role: target}
+  '01262': {name: München-Flughafen, role: auxiliary}
+excluded_stations: ['05404']
+data:
+  historical_base_url: https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/
+  candidate_start: '2009-01-01'
+  candidate_end: '2025-12-31'
+  groups:
+    required_candidates: [air_temperature]
+    optional_candidates: [pressure, wind, sun, precipitation, cloudiness, weather_phenomena]
+  excluded_variables: [soil_temperature]
+  storage_root: data/hourly_v2
+  output_root: outputs/hourly_v2
+time:
+  internal_timezone: UTC
+  display_timezone: Europe/Berlin
+  lead_hours: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  availability_policy: pending_variable_metadata_audit
+split:
+  provisional: true
+  train_end: '2019-12-31'
+  validation_end: '2022-12-31'
+  retrospective_test_end: '2025-12-31'
+  embargo: label_availability_before_next_issue
+models:
+  regression: [persistence, hourly_climatology, ridge, random_forest, hist_gradient_boosting]
+  classification: [seasonal_probability, persistence, logistic_regression, random_forest, hist_gradient_boosting]
+  seed: 42
