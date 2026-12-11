@@ -60,7 +60,11 @@ jobs:
                           text = raw.decode('latin-1')
                           reader = csv.DictReader(io.StringIO(text), delimiter=';')
                           record['product_rows_in_archive'] = 0
-                          for row in reader:
+                          for original_row in reader:
+                              row = {str(k).strip(): (v.strip() if isinstance(v, str) else v)
+                                     for k, v in original_row.items() if k is not None}
+                              if 'TXK' not in row:
+                                  raise ValueError(f'TXK missing after normalizing DWD column names: {name}')
                               record['product_rows_in_archive'] += 1
                               day = str(row.get('MESS_DATUM', '')).strip()
                               if day in sample_dates:
