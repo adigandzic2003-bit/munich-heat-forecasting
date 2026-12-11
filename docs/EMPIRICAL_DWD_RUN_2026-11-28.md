@@ -15,7 +15,7 @@ This document records an **executed retrospective DWD-data evaluation**, not syn
 
 ## Input provenance
 
-The original DWD ZIP input files were used in the workflow, but **not included** in the exported `outputs/` artifact. Their names and hashes are preserved in `provenance.json`:
+The original DWD ZIP input files were used in the workflow, but **not included** in its exported `outputs/` artifact. On 2026-12-11, all three original input ZIPs were **independently re-downloaded and SHA-256 matched** to the 2026-11-28 provenance, then committed to the `archive/dwd-2026-11-28` Git branch under `research-archive/2026-11-28/inputs/raw/`. The matching derivatives `inputs/processed/weather_clean.parquet` and `feature_table.parquet` were regenerated from those exact source ZIPs. Their hashes appear in `inputs/INPUTS_ARCHIVE_MANIFEST.json`. Names and source hashes:
 
 | DWD station | Original ZIP name | SHA-256 |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The original DWD ZIP input files were used in the workflow, but **not included**
 | 03379 | `tageswerte_KL_03379_19540601_20251231_hist.zip` | `0c6a4b938c2e777dab670555217119b3a00f5f30d5abbf27867634947eb78a97` |
 | 05404 | `tageswerte_KL_05404_19360701_20251231_hist.zip` | `73cb32e9b1afb36482de1ad704bc98e03ba3758f4034f01c95bf6f12cc1c4532` |
 
-The GitHub artifact also does **not** contain the `data/processed/*.parquet` files. They need to be regenerated from matching raw inputs by the versioned pipeline. Do not claim that they have been archived.
+The original Actions artifact also does **not** contain `data/processed/*.parquet`; however, both derived Parquet files have now been regenerated from exactly matching original DWD ZIP bytes and archived separately on the dedicated Git branch. They are **newly generated derived files**, not byte-identical copies from the old Actions runner.
 
 ## Reproducible environment
 
