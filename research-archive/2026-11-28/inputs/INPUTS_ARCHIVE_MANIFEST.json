@@ -1,0 +1,71 @@
+{
+  "run_source": "GitHub Actions 46082220127; empirical DWD historical archives 2026-11-28",
+  "source_commit": "31f2963ec69d015db792ad841f12a69520ade172",
+  "reconstructed_at_utc": "2026-12-11T12:24:52.126959+00:00",
+  "raw_archives_exact_original": true,
+  "input_files": {
+    "data/raw/tageswerte_KL_01262_19920517_20251231_hist.zip": {
+      "sha256": "338fa1204729c280250970fd738963a1026812b74ffe3ddb147b9d579a397817",
+      "bytes": 347468,
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/tageswerte_KL_01262_19920517_20251231_hist.zip"
+    },
+    "data/raw/tageswerte_KL_03379_19540601_20251231_hist.zip": {
+      "sha256": "0c6a4b938c2e777dab670555217119b3a00f5f30d5abbf27867634947eb78a97",
+      "bytes": 563072,
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/tageswerte_KL_03379_19540601_20251231_hist.zip"
+    },
+    "data/raw/tageswerte_KL_05404_19360701_20251231_hist.zip": {
+      "sha256": "73cb32e9b1afb36482de1ad704bc98e03ba3758f4034f01c95bf6f12cc1c4532",
+      "bytes": 710474,
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/tageswerte_KL_05404_19360701_20251231_hist.zip"
+    }
+  },
+  "derived_parquet_regenerated_from_exact_archives": {
+    "data/processed/weather_clean.parquet": {
+      "sha256": "73443ec9d49d804062e070fb107c4ed988bc4ebfb0135a1cec4a0c89ade76cbf",
+      "bytes": 376813,
+      "rows": 34752
+    },
+    "data/processed/feature_table.parquet": {
+      "sha256": "47b68c05527065a52727c7d1a0895ab0a390d8c6406ee16f8eb974ddb4918cb3",
+      "bytes": 580554,
+      "rows": 12051
+    }
+  },
+  "quality_audit_rows": [
+    {
+      "station_id": "01262",
+      "first_date": "1993-01-01",
+      "last_date": "2025-12-31",
+      "rows": 12053,
+      "duplicate_rows_collapsed": 0,
+      "outlier_tmax_masked": 0,
+      "missing_tmax": 0,
+      "missing_fraction_tmax": 0.0,
+      "missing_calendar_days": 0
+    },
+    {
+      "station_id": "03379",
+      "first_date": "1993-01-01",
+      "last_date": "2025-12-31",
+      "rows": 12053,
+      "duplicate_rows_collapsed": 0,
+      "outlier_tmax_masked": 0,
+      "missing_tmax": 0,
+      "missing_fraction_tmax": 0.0,
+      "missing_calendar_days": 0
+    },
+    {
+      "station_id": "05404",
+      "first_date": "1993-01-01",
+      "last_date": "2025-12-31",
+      "rows": 10646,
+      "duplicate_rows_collapsed": 0,
+      "outlier_tmax_masked": 0,
+      "missing_tmax": 15,
+      "missing_fraction_tmax": 0.00141,
+      "missing_calendar_days": 1407
+    }
+  ],
+  "caveat": "Derived parquet bytes may differ from 2026 GitHub runner due to PyArrow versions; the source ZIP hashes must match exactly."
+}
