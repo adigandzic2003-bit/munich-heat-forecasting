@@ -4,10 +4,10 @@
 - [x] Confirm all configured station IDs resolved in the successfully completed 2026-11-28 empirical run.
 - [x] Inspect `outputs/station_audit/station_quality.csv`: 03379 and 01262 complete, 05404 has a 1,422-day gap 2005–2008.
 - [x] Examine `outputs/station_audit/raw_quality_codes.csv` and official DWD definitions; corrected QN_3 (wind) versus QN_4 (climate) processing-level names. Neither 3 nor 9 automatically invalidates TXK. See `DWD_DATA_QUALITY_AUDIT_2026-11-28.md`.
-- [ ] Compare configured coordinates/elevation and station identity against DWD `KL_Tageswerte_Beschreibung_Stationen.txt` and archive documentation; note any relocations or instrumentation changes.
-- [ ] Check a handful of dates manually against the archived text, including sentinel `-999` and daily `TXK` values.
+- [x] Compare configured modern coordinates/elevation against original zipped `Metadaten_Geographie*` / `Metadaten_Geraete_Lufttemperatur_Maximum*` / `Metadaten_Stationsname*`; record the 1997 city relocation, airport historical positions, and 2008 Weihenstephan transition. See the Phase 2 audit.
+- [x] Verify original daily-TXK samples from all three exact-hash ZIPs, including `-999` at 05404 on 2008-11-22 and city target labels 33.4°C on 2023-08-20 and 2025-07-01.
 - [x] Inspect `outputs/research_checks.json` and `outputs/feature_availability.json`: all recorded temporal assertions true; operational data-release latency not proved.
-- [ ] Investigate strange chronology, summer-only missingness and gaps rather than replacing missing values using future outcomes.
+- [x] Locate the continuous 05404 gap 2005-01-01–2008-11-22 (1,422 missing TXK days), review its temporal association with station/instrument changes without claiming causation, and verify chronological feature joins. The reason for the outage still requires independent confirmation.
 - [ ] Open the held-out temperature timeline, heat-episode plot, calibration plot and station-by-season scores.
 - [ ] Check if 18:00 CET forecasts really could use D-1 daily reports. Otherwise report the work as explicitly retrospective.
 - [ ] Read `outputs/research_report.md`; use actual observed-data results, not synthetic demonstration figures, in the presentation.
