@@ -8,7 +8,7 @@ A reproducible, laptop-scale project for the TUM course *Programming in Python f
 
 How well do a random forest and historical-temperature baselines forecast next-day maximum temperature and hot days, and do neighboring weather stations improve accuracy compared with Munich-only lag features?
 
-## Install and run
+## Verified empirical result archive (December 2026)\n\nThe full historical DWD run completed successfully on 28 November 2026 (1,096 held-out days, 34,752 station/day rows). The exact 47-file model-result artifact and all three source ZIPs plus regenerated Parquet tables are now preserved on [the dedicated Git archive branch](https://github.com/adigandzic2003-bit/munich-heat-forecasting/tree/archive/dwd-2026-11-28/research-archive/2026-11-28), not in the primary code history. The data-quality audit documents Weihenstephan's 2005–2008 measurement gap, historical station/instrument changes, the corrected DWD QN column groups, and original raw-value checks: [Phase 2 DWD audit](docs/DWD_DATA_QUALITY_AUDIT_2026-11-28.md). The 18:00 assumed issue-time cutoff remains unverified for real-time operation.\n\n## Install and run
 
 ```bash
 python3 -m venv .venv
