@@ -1,0 +1,87 @@
+name: Audit archived DWD station metadata and raw samples
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dwd-metadata-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  metadata-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: archive/dwd-2026-11-28
+          persist-credentials: true
+          fetch-depth: 0
+      - name: Extract official DWD station metadata and raw sample values
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv
+          import hashlib
+          import io
+          import json
+          from pathlib import Path
+          import zipfile
+
+          base = Path('research-archive/2026-11-28/inputs')
+          src = base / 'raw'
+          dest = base / 'station_metadata'
+          dest.mkdir(parents=True, exist_ok=True)
+          sample_dates = {'19930103', '20041231', '20050101', '20081122', '20081123', '20230820', '20250701'}
+          records = {}
+          for path in sorted(src.glob('*.zip')):
+              sid = path.name.split('_')[2]
+              raw_data = path.read_bytes()
+              if not zipfile.is_zipfile(io.BytesIO(raw_data)):
+                  raise ValueError(f'Invalid source ZIP: {path.name}')
+              record = {'source_file': path.name, 'zip_sha256': hashlib.sha256(raw_data).hexdigest(),
+                        'zip_members': [], 'metadata': [], 'sample_days': {}}
+              with zipfile.ZipFile(path) as z:
+                  names = z.namelist()
+                  for name in names:
+                      if name.lower().endswith('.txt') and Path(name).name.lower().startswith('metadaten_'):
+                          content = z.read(name)
+                          safe = Path(name).name
+                          filename = f'{sid}__{safe}'
+                          decoded = content.decode('utf-8-sig', errors='replace')
+                          if decoded.count('\ufffd') > 0:
+                              decoded = content.decode('latin-1')
+                          (dest / filename).write_text(decoded, encoding='utf-8')
+                          record['metadata'].append({'original_filename': name, 'extracted_filename': filename,
+                                                     'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)})
+                      if 'produkt_klima_tag_' in name.lower() and name.lower().endswith('.txt'):
+                          raw = z.read(name)
+                          text = raw.decode('latin-1')
+                          reader = csv.DictReader(io.StringIO(text), delimiter=';')
+                          record['product_rows_in_archive'] = 0
+                          for row in reader:
+                              record['product_rows_in_archive'] += 1
+                              day = str(row.get('MESS_DATUM', '')).strip()
+                              if day in sample_dates:
+                                  record['sample_days'][day] = {'TXK': row.get('TXK'), 'QN_4': row.get('QN_4'),
+                                                                'QN_3': row.get('QN_3')}
+                  record['zip_members'] = names
+              records[sid] = record
+          if set(records) != {'01262','03379','05404'}:
+              raise ValueError(f'Expected three source stations, found {list(records)}')
+          (dest / 'RAW_METADATA_AUDIT.json').write_text(json.dumps(records, ensure_ascii=False, indent=2)+'\n')
+          (dest / 'README.md').write_text('# Original DWD station metadata and sample TXK observations\n\n'
+              'Extracted from the exact-hash historical DWD ZIP archives preserved in ../raw/.\n'
+              'Files prefixed by station ID reproduce the DWD-supplied metadata text; '
+              'RAW_METADATA_AUDIT.json lists their SHA-256 digests and raw daily TXK samples.\n'
+              'QN_3 refers to wind processing quality and QN_4 to climate-variable quality.\n')
+          for sid, report in records.items():
+              print(sid, 'raw daily rows',report.get('product_rows_in_archive'),
+                    'metadata files',len(report['metadata']), 'samples',len(report['sample_days']))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research-archive/2026-11-28/inputs/station_metadata
+          git commit -m 'audit(dwd): extract official station histories and raw TXK sample evidence'
+          git push origin HEAD:archive/dwd-2026-11-28
