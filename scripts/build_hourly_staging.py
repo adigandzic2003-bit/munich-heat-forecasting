@@ -1,0 +1,51 @@
+"""WP05 staging only: lossless station-hour alignment, not training-ready."""
+import hashlib, json, sys, zipfile
+from pathlib import Path
+import pandas as pd
+
+def build(root,manifest_path,out):
+    manifest=json.loads(manifest_path.read_text())
+    if json.loads((root/"manifest.json").read_text())!=manifest: raise ValueError("manifest mismatch")
+    index=pd.date_range("2009-01-01","2026-01-01",freq="h",inclusive="left",tz="UTC")
+    frames=[]; evidence=[]
+    for station in ("03379","01262"):
+        frame=pd.DataFrame(index=index)
+        for e in manifest["archives"]:
+            if e["station"]!=station: continue
+            group=e["group"]
+            path=root/"raw"/group/e["url"].rsplit("/",1)[1]
+            data=path.read_bytes()
+            if len(data)!=e["bytes"] or hashlib.sha256(data).hexdigest()!=e["sha256"]: raise ValueError("hash mismatch")
+            with zipfile.ZipFile(path) as z:
+                if z.testzip(): raise ValueError("CRC")
+                names=[n for n in z.namelist() if Path(n).name.startswith("produkt_") and n.endswith(".txt")]
+                if len(names)!=1: raise ValueError("product count")
+                with z.open(names[0]) as f: raw=pd.read_csv(f,sep=";",encoding="latin1",dtype=str,keep_default_na=False)
+            raw.columns=raw.columns.str.strip()
+            raw=raw.apply(lambda s:s.str.strip())
+            if not raw.STATIONS_ID.str.zfill(5).eq(station).all(): raise ValueError("wrong station")
+            ts=pd.to_datetime(raw.pop("MESS_DATUM"),format="%Y%m%d%H",utc=True,errors="raise")
+            raw.index=ts
+            raw=raw.loc[(raw.index>=index[0])&(raw.index<=index[-1])]
+            if raw.index.has_duplicates: raise ValueError("duplicate timestamps")
+            raw=raw.drop(columns=["STATIONS_ID","eor"])
+            raw=raw.add_prefix(group+"__").astype("string")
+            raw[group+"__row_present"]=True
+            frame=frame.join(raw,how="left",validate="one_to_one")
+            frame[group+"__row_present"]=frame[group+"__row_present"].fillna(False).astype(bool)
+            # Exact string reconciliation: preserve sentinel, special and categorical codes.
+            for col in raw.columns:
+                if col.endswith("__row_present"): continue
+                pd.testing.assert_series_equal(frame.loc[raw.index,col],raw[col],check_names=True,check_freq=False)
+            evidence.append({"station":station,"group":group,"source_rows":len(raw),"sha256":e["sha256"]})
+        frame["station_id"]=station
+        frames.append(frame.rename_axis("reference_time_utc").reset_index())
+    result=pd.concat(frames,ignore_index=True)
+    if len(result)!=298032 or result.duplicated(["station_id","reference_time_utc"]).any(): raise ValueError("grid integrity")
+    out.mkdir(parents=True,exist_ok=False)
+    p=out/"station_hour_staging.parquet"
+    result.to_parquet(p,index=False)
+    pd.testing.assert_frame_equal(pd.read_parquet(p),result)
+    (out/"reconciliation.json").write_text(json.dumps({"rows":len(result),"columns":list(result.columns),"sources":evidence,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"status":"staging_not_training_ready"},indent=2))
+    print("STAGING_VERIFIED",len(result),len(result.columns),flush=True)
+if __name__=="__main__": build(*(Path(x) for x in sys.argv[1:]))

@@ -1,0 +1,30 @@
+name: V2 hourly staging
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/build_hourly_staging.py', '.github/workflows/hourly-staging.yml']
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d2ee1fe1397f424049296823f37c1dd0f397a099
+          path: archived
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 pyarrow==19.0.1
+      - run: python scripts/build_hourly_staging.py archived/research-archive/2026-12-11/hourly docs/v2/hourly_source_manifest.json hourly_staging
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hourly-staging
+          path: hourly_staging/
