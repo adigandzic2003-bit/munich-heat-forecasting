@@ -1,0 +1,62 @@
+name: Preserve exact DWD inputs and reconstructed Parquet
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/archive-dwd-inputs.yml'
+  workflow_dispatch:
+  schedule:
+    # Fallback if the push-triggered run is not delivered; UTC time, CET in December.
+    - cron: '17 16 11 12 *'  # 11 Dec 2026 17:17 CET
+    - cron: '11 8 12 12 *'   # 12 Dec 2026 09:11 CET
+    - cron: '41 8 13 12 *'   # 13 Dec 2026 09:41 CET
+permissions:
+  contents: write
+concurrency:
+  group: dwd-exact-input-backup
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify exact original DWD ZIPs, regenerate Parquet, archive separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%Y)" != 2026 ]]; then
+            echo 'Historical archive schedule; skipping future year.'
+            exit 0
+          fi
+          archive_branch='archive/dwd-2026-11-28'
+          archive_root='research-archive/2026-11-28/inputs'
+          git fetch origin "$archive_branch"
+          if git show "FETCH_HEAD:$archive_root/INPUTS_ARCHIVE_MANIFEST.json" >/dev/null 2>&1; then
+            echo 'Exact DWD source inputs and processed Parquet have already been archived.'
+            exit 0
+          fi
+          python -m pip install -q -e '.[test]'
+          pytest -q
+          python scripts/archive_dwd_inputs.py --config configs/default.yaml
+          install -d /tmp/dwd-archival/raw /tmp/dwd-archival/processed
+          cp data/raw/*.zip /tmp/dwd-archival/raw/
+          cp data/processed/*.parquet /tmp/dwd-archival/processed/
+          cp INPUTS_ARCHIVE_MANIFEST.json /tmp/dwd-archival/
+          git switch -C "$archive_branch" FETCH_HEAD
+          install -d "$archive_root/raw" "$archive_root/processed"
+          cp /tmp/dwd-archival/raw/* "$archive_root/raw/"
+          cp /tmp/dwd-archival/processed/* "$archive_root/processed/"
+          cp /tmp/dwd-archival/INPUTS_ARCHIVE_MANIFEST.json "$archive_root/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$archive_root"
+          git commit -m 'archive(dwd): preserve exact hashed input ZIPs and regenerated Parquet tables'
+          git push origin "HEAD:$archive_branch"
+          echo 'Successfully archived 3 exact DWD ZIPs and 2 Parquet files in archival branch.'
