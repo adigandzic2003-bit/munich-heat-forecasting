@@ -15,7 +15,7 @@ ARCHIVE_PATTERN = re.compile(r'tageswerte_KL_(\d{5})_(\d{8})_(\d{8})_hist\.zip')
 DWD_FIELDS = {
     "STATIONS_ID": "station_id", "MESS_DATUM": "date", "TXK": "tmax_c",
     "TMK": "tmean_c", "TNK": "tmin_c", "RSK": "rain_mm", "SDK": "sun_hours",
-    "UPM": "humidity_pct", "QN_4": "quality_flag_temp", "QN_3": "quality_flag_rain",
+    "UPM": "humidity_pct", "QN_4": "quality_level_climate", "QN_3": "quality_level_wind",
 }
 
 
