@@ -11,7 +11,7 @@ This document records an **executed retrospective DWD-data evaluation**, not syn
 - Original downloaded GitHub artifact SHA-256: `406a90b64f0ff04984c691dd84292dfa15148f407b3955b9eb1e3830fce621d2`
 - Original artifact: 47 files (23 CSV, 10 PNG, 10 JSON, 3 joblib, 1 Markdown report).
 - GitHub artifact's scheduled expiration: 2026-12-18 23:24:26 UTC. An independent preserved copy, including a SHA-256 manifest and a reproduction guide, is held by the project owner outside GitHub Actions.
-- No large binary outputs are committed to Git. Outputs are distributed separately.
+- The exact 18.2 MB output artifact is now preserved as 14 raw binary chunks on the dedicated Git branch [`archive/dwd-2026-11-28`](https://github.com/adigandzic2003-bit/munich-heat-forecasting/tree/archive/dwd-2026-11-28/research-archive/2026-11-28). The regular `main` branch holds only code and documentation. Run the archival branch's `restore.sh` to reconstruct and verify the original ZIP.
 
 ## Input provenance
 
