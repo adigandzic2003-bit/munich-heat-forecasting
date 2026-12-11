@@ -1,6 +1,6 @@
 import math
 import unittest
-from scripts.hourly_physics import dewpoint_c,vapor_pressure_hpa,wind_components,wind_direction_deg,constrain_prediction,plausibility_flags
+from scripts.hourly_physics import dewpoint_c,vapor_pressure_hpa,wind_components,wind_direction_deg,constrain_prediction,plausibility_flags,solar_elevation_deg
 
 class TestPhysics(unittest.TestCase):
     def test_saturation(self):
@@ -33,3 +33,18 @@ class TestPhysics(unittest.TestCase):
         self.assertEqual(constrain_prediction("precipitation_probability",.4),(.4,False))
         self.assertTrue(math.isnan(constrain_prediction("temperature_c",None)[0]))
         self.assertEqual(plausibility_flags(20,50,21),["dewpoint_above_temperature"])
+
+    def test_solar_elevation(self):
+        from datetime import datetime, timezone, timedelta
+        utc = timezone.utc
+        summer = datetime(2024, 6, 21, 11, tzinfo=utc)
+        winter = datetime(2024, 12, 21, 11, tzinfo=utc)
+        self.assertAlmostEqual(solar_elevation_deg(summer,48.14,11.58),65,delta=2)
+        self.assertAlmostEqual(solar_elevation_deg(winter,48.14,11.58),18.4,delta=2)
+        self.assertLess(solar_elevation_deg(summer.replace(hour=0),48.14,11.58),0)
+        self.assertAlmostEqual(solar_elevation_deg(summer,48.14,11.58),
+            solar_elevation_deg(summer.astimezone(timezone(timedelta(hours=2))),48.14,11.58))
+        with self.assertRaises(ValueError):
+            solar_elevation_deg(summer.replace(tzinfo=None),48.14,11.58)
+        with self.assertRaises(ValueError):
+            solar_elevation_deg(summer,91,11.58)
