@@ -1,0 +1,31 @@
+name: V2 independent hourly quality
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/audit_hourly_quality.py', 'tests/test_hourly_quality.py', '.github/workflows/hourly-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d2ee1fe1397f424049296823f37c1dd0f397a099
+          path: archived
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_quality.py
+      - run: python scripts/audit_hourly_quality.py archived/research-archive/2026-12-11/hourly hourly_quality docs/v2/hourly_source_manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hourly-quality-evidence
+          path: hourly_quality/

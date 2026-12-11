@@ -4,8 +4,8 @@
 |---|---|---|---|
 | 01 | Research design & repository setup | isolated branch, design, config, ledger | Complete (documentation only) |
 | 02 | Hourly feasibility | station/group archive availability, actual coverage and schema report | Complete — feasibility only |
-| 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | In progress — archive workflow | 
-| 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Pending |
+| 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Complete — exact archive verified | 
+| 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | In progress — independent offline audit |
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Pending |
 | 06 | Meteorological knowledge | documented equations/rules and unit tests | Pending |
 | 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Pending |
@@ -23,3 +23,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-11: WP01 established from audit branch c0bbdc0; main and archive untouched. No new data acquired or model executed. Config is a design contract, not executable yet.
 
 2026-12-11: WP02 run 48793353771 succeeded, 14/14 ZIPs inspected, 148769/149016 common core hours. No duplicate keys; sunshine and wind gaps require WP04. Exact source manifest frozen; WP03 acquisition pending verification of archive branch. No training.
+
+2026-12-11: WP03 run 48794006488 succeeded. 14 exact ZIPs, 17719739 bytes, all hash and CRC checks passed. Archive branch commit d2ee1fe1397f424049296823f37c1dd0f397a099 verified via Git tree. WP04 offline audit started; no cleaning or fitting. Semantic acceptance pending.
