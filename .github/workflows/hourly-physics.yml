@@ -1,0 +1,18 @@
+name: V2 meteorological functions
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_physics.py', 'tests/test_hourly_physics.py', '.github/workflows/hourly-physics.yml']
+permissions:
+  contents: read
+jobs:
+  physics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_physics.py -v
