@@ -1,6 +1,6 @@
 # DWD data-quality audit — historical empirical run, 28 November 2026
 
-**Status:** Completed artifact-based audit and correction of the DWD quality-level field names. **Not yet independently verified:** original DWD ZIP contents, individual raw TXK examples, station-move/instrument metadata and real-time observation availability at the nominal 18:00 forecast cutoff. Results below are taken from the **real DWD workflow artifact**, not from synthetic data.
+**Status:** Real-data artifact audit, exact-byte source ZIP backup, DWD metadata extraction, raw TXK spot checks, and correction of QN field names completed on 11 December 2026. **Still unresolved:** the causal origin of the historical station gap, a sensitivity test for missing neighbor features, and real-time availability at the hypothetical 18:00 forecast cutoff. Results derive from the real DWD archives and model-run artifact, not synthetic data.
 
 ## Provenance and reproducibility
 
@@ -9,7 +9,7 @@
 - Original execution: [GitHub Actions 46082220127](https://github.com/adigandzic2003-bit/munich-heat-forecasting/actions/runs/46082220127).
 - Original artifact integrity SHA-256: `406a90b64f0ff04984c691dd84292dfa15148f407b3955b9eb1e3830fce621d2`.
 - Persistent output-archive branch: [`archive/dwd-2026-11-28`](https://github.com/adigandzic2003-bit/munich-heat-forecasting/tree/archive/dwd-2026-11-28/research-archive/2026-11-28).
-- Exact input ZIP hashes were recorded in `outputs/provenance.json` (also transcribed in `docs/EMPIRICAL_DWD_RUN_2026-11-28.md`). Input ZIP files and derived Parquet are absent from the initial output artifact; their exact-byte preservation is a separate task.
+- Exact input ZIP hashes were recorded in `outputs/provenance.json` (also transcribed in `docs/EMPIRICAL_DWD_RUN_2026-11-28.md`). The three original ZIP inputs are now preserved in `research-archive/2026-11-28/inputs/raw/` on the archival GitHub branch; SHA-256 matches the historical run exactly. Two Parquet files were regenerated from those verified ZIPs and saved in `inputs/processed/`. The versioned input manifest contains every hash and file size.
 
 ## 1. Completeness and range
 
@@ -23,7 +23,7 @@
 
 ### Critical missing interval
 
-`outputs/station_audit/missing_runs.csv` records one continuous unavailable-TXK interval for **05404 from 2005-01-01 through 2008-11-22, 1,422 days**, combining 1,407 absent date rows with 15 rows whose TXK is missing/invalid. We have **not established the meteorological or administrative cause**. The DWD ZIP's `Metadaten_*` historical station/instrument records must be checked before inferring relocation or sensor malfunction.
+`outputs/station_audit/missing_runs.csv` records one continuous unavailable-TXK interval for **05404 from 2005-01-01 through 2008-11-22, 1,422 days**, combining 1,407 absent date rows with 15 rows whose TXK is missing/invalid. We have **not established the causal mechanism**, but the original DWD station and instrument history confirms a site/instrument transition in November 2008 (see below). Do not attribute the full gap to a particular cause without further evidence.
 
 Shared valid days: München-Stadt ↔ Flughafen **12,053/12,053 (100%)**; each of those two with Weihenstephan-Dürnast **10,631/12,053 (88.20%)**. No naive row-offset joins or future-informed interpolation are justified. The gap lies in the *training* period (through 2019), not the held-out test period (2023–2025).
 
@@ -44,15 +44,42 @@ The archived CSV contained the following counts (old names are relabelled below 
 | 01262 | `10: 10,743`, `9: 1,310` | `10: 10,195`, `3: 1,848`, `missing: 10` |
 | 05404 | `9: 6,248`, `3: 3,228`, `10: 1,155`, `missing: 15` | `10: 7,619`, `3: 384`, `missing: 2,643` |
 
-A missing **wind** processing level does not mean `TXK` is missing. In the next empirical run, compare the corrected output directly to DWD's original columns.
+A missing **wind** processing level does not mean `TXK` is missing. Raw ZIP samples independently confirm the `QN_3` versus `QN_4` column meanings; rerunning the full pipeline with the corrected code will regenerate appropriately named audit outputs.
 
-## 3. Known limitations and acceptance requirements
+## 3. Verified station-history changes from ORIGINAL ZIP metadata
 
-1. **Station identity, geography, elevation and changes in instruments:** Values in `configs/default.yaml` were not yet compared to the dated `Metadaten_Geographie*`, `Metadaten_Geraete*` and `Metadaten_Parameter*` within each original DWD ZIP. The station-level metadata files are explicitly included with DWD historical archives. **Pending.**
-2. **Spot check raw readings:** At least five known calendar dates (including the 2005–2008 gap boundary and hot days) must be matched to the raw `produkt_klima_tag_*.txt`, including handling of `-999`. **Pending original archive retrieval.**
-3. **Forecast cutoff:** Historical `TXK` cannot by itself prove that D-1 reports were publicly available by 18:00 local time on forecast origin D. The correct claim remains a **retrospective hypothetical forecast**. **Pending operational-source verification.**
-4. **Seasonal missingness and distribution shift:** The 2005–2008 gap is in the training window. The train-only median imputer may substitute values for neighbor features; record missing fractions by feature and test the importance of this imputation. **Pending follow-up sensitivity analysis.**
-5. **Source version:** DWD historical archives are versioned and may be updated annually. Retained exact ZIP SHA-256 hashes are required for an exact reproducible study. A new archive with the same station ID but a changed SHA is **not the original input**.
+DWD-supplied `Metadaten_Geographie*`, `Metadaten_Geraete_Lufttemperatur_Maximum*` and `Metadaten_Stationsname*` were extracted *without altering their contents* and archived at [station_metadata](https://github.com/adigandzic2003-bit/munich-heat-forecasting/tree/archive/dwd-2026-11-28/research-archive/2026-11-28/inputs/station_metadata). Changes are documented in the original dated records:
+
+| Station | Official station history within study window | Implication for analysis |
+| --- | --- | --- |
+| **03379 München-Stadt** | **1997-07-08** moved from 48.1359 N, 11.5511 E, 520.0 m to 48.1632 N, 11.5429 E, 515.37 m. Maximum-temperature apparatus changed from conventional maximum thermometer to electronic **PT 100**. | Structural change inside training period; any simple 1993–2025 climate trend may partly reflect this station discontinuity. |
+| **01262 München-Flughafen** | Geographical history entries **2002-05-17**, **2008-11-28** (same recorded coordinates as prior interval), and **2011-09-21**. Current recorded location 48.3477 N, 11.8134 E, 445.5 m. PT 100 maximum-temperature measurement recorded throughout. | Multiple station/site metadata transitions in training. The 2008 entry alone does not establish a physical location move. |
+| **05404 Weihenstephan-Dürnast** | The station history changes from 470.0 m (1987-02-01–2008-11-16) to **477.1 m effective 2008-11-17**, with new coordinates 48.4024 N, 11.6946 E. Maximum-thermometer metadata ends 2004-09-30; **PT 100** begins 2008-11-17. Station name changes to Weihenstephan-Dürnast on 2008-11-10. | The instrumentation/site transition is close to the observed missing interval 2005-01-01–2008-11-22. **Temporal association is not proof of cause.** |
+
+The `configs/default.yaml` modern coordinates/elevation are approximate and broadly consistent with the final historical DWD records, although for example Munich-Stadt's recorded latitude is **48.1632** (config: 48.1631), not identical. Retain the timestamped location history for scientific claims rather than assuming a station is geographically invariant.
+
+## 4. Direct original-DWD TXK spot checks
+
+The archived [RAW_METADATA_AUDIT.json](https://github.com/adigandzic2003-bit/munich-heat-forecasting/blob/archive/dwd-2026-11-28/research-archive/2026-11-28/inputs/station_metadata/RAW_METADATA_AUDIT.json) reads the original `produkt_klima_tag_*.txt` file in each exact-hash station ZIP; raw headers/values were stripped of DWD whitespace. The samples show:
+
+| Station/date | Raw TXK (°C) | QN_4 | Cross-check |
+| --- | ---: | --- | --- |
+| München-Stadt, 2023-08-20 | 33.4 | 9 | Identical to held-out `outputs/test_predictions.csv` target on 2023-08-20 (33.4). |
+| München-Stadt, 2025-07-01 | 33.4 | 9 | Identical to held-out `outputs/test_predictions.csv` target on 2025-07-01 (33.4). |
+| Weihenstephan-Dürnast, 2004-12-31 | 2.2 | 3 | Valid final reading immediately before missing block. |
+| Weihenstephan-Dürnast, 2005-01-01 | no row | — | Missing interval begins in the historical daily series. |
+| Weihenstephan-Dürnast, 2008-11-22 | -999 | -999 | Daily row exists but `TXK` is missing, correctly mapped to NaN. |
+| Weihenstephan-Dürnast, 2008-11-23 | 0.0 | 9 | Daily TXK resumes immediately after the gap. |
+
+Two independent city target values from the original archive exactly agree with the previously exported ML test labels. All three raw ZIP SHA-256 hashes match the original run's `provenance.json`.
+
+## 5. Remaining limitations and acceptance requirements
+
+1. **Forecast cutoff:** Historical `TXK` cannot prove that D-1 daily summaries were accessible by **18:00 local time** at the origin date. Claims remain **retrospective hypothetical forecasts**, not live operational forecasts. **Pending independent release-latency verification.**
+2. **Train-period missingness and shift:** The long 05404 gap falls inside training. The train-only median imputer may substitute values for neighbor-temperature features; quantify missing rates by feature and run a robustness experiment excluding the affected years or station. **Pending.**
+3. **Interpretation of station transitions:** Exact location, instrument, and name histories are verified, but a weather/administrative cause of the data outage is **not** proven; the relocations and sensor changes can affect comparability over decades.
+4. **Repeat original evaluation after renamed QC columns:** Temperature feature values are unchanged by the fix, but a complete empirical rerun would refresh the audit tables to correct QN terminology.
+5. **Source version:** DWD historical archives can be revised. Archive SHA-256 matching is mandatory for *exact* reproduction; newly downloaded archives with a changed SHA are different versions.
 
 ## Official sources
 
@@ -60,4 +87,4 @@ A missing **wind** processing level does not mean `TXK` is missing. In the next 
 - [DWD historical daily KL archive index](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/).
 - [Project empirical result provenance](EMPIRICAL_DWD_RUN_2026-11-28.md).
 
-**Audit verdict:** Stable, complete Munich-Stadt target series within 1993–2025; complete airport neighbor within the same interval; substantial and precisely localized historical outage at station 05404. Temperature quality processing codes are now mapped correctly in the source code, but raw station metadata, exact raw-value checks, and operational data-availability assumptions remain open. No automatic exclusion of observations solely because their QN equals 3 or 9 is warranted.
+**Audit verdict:** Original ZIP input hashes, daily TXK spot checks, and official historical station and instrument metadata are now independently verified. Munich-Stadt and airport coverage is complete; 05404 has a 1,422-day gap whose end closely coincides with a documented 2008 station/instrument transition (causality unproven). QN_3/QN_4 processing-level names were corrected and 32 offline tests passed. The 18:00 issue-time assumption, train-period missingness sensitivity, and presentation-ready causal interpretation remain open. Do not exclude observations simply because QN equals 3 or 9.
