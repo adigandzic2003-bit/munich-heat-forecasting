@@ -10,8 +10,9 @@ import pandas as pd
 def station_quality_summary(raw: pd.DataFrame, clean: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Return station summary, quality-code counts, pairwise daily overlap.
 
-    DWD quality flags have dataset-specific definitions; we preserve them as-is
-    and leave interpretation to the accompanying official DWD documentation.
+    DWD QN codes describe the level of quality processing, not a binary
+    accepted/rejected flag. QN_4 covers the climate-variable group including
+    TXK and RSK, whereas QN_3 covers wind (FX/FM). We report both separately.
     """
     wanted = {"date", "station_id", "tmax_c"}
     if wanted - set(raw) or wanted - set(clean):
@@ -47,7 +48,7 @@ def station_quality_summary(raw: pd.DataFrame, clean: pd.DataFrame, cfg: dict) -
             "max_tmax_c": float(subset.tmax_c.max()) if subset.tmax_c.notna().any() else np.nan,
             "metadata_note": "Coordinates/elevation from the project configuration; independently verify against DWD station history",
         })
-        for column in ("quality_flag_temp", "quality_flag_rain"):
+        for column in ("quality_level_climate", "quality_level_wind"):
             if column not in raw_station:
                 continue
             counts = raw_station[column].fillna("MISSING").astype(str).value_counts(dropna=False)
