@@ -1,0 +1,8 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+1262;München-Flughafen;11.8;48.36;445.5;2;19920517;20020516;SONIe Sonnenenergie-Sensor;Sonnenscheindauer, elektr.;eor;
+1262;München-Flughafen;11.81;48.36;443.6;6;20020517;20110920;SONIe Sonnenenergie-Sensor;Sonnenscheindauer, elektr.;eor;
+1262;München-Flughafen;11.81;48.35;445.5;6;20110921;20180723;SONIe Sonnenenergie-Sensor;Sonnenscheindauer, elektr.;eor;
+1262;München-Flughafen;11.81;48.35;445.5;6;20180724;20190604;SONIe Sonnenenergie-Sensor e3;Sonnenscheindauer, elektr.;eor;
+1262;München-Flughafen;11.81;48.35;445.5;6;20200616;20220523;SONIe Sonnenenergie-Sensor e2;Sonnenscheindauer, elektr.;eor;
+1262;München-Flughafen;11.81;48.35;445.5;6;20220530;20260419;SONIe Sonnenenergie-Sensor e2;Sonnenscheindauer, elektr.;eor;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --

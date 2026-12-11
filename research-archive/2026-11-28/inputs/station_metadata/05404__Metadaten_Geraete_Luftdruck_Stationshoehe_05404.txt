@@ -1,0 +1,5 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Barometerhoehe ueber NN [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;478.7;20081117;20150914;Digitalbarometer AIR-DB;Luftdruckmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;478.7;20150915;20170807;Luftdrucksensor Vaisala PTB 220;Luftdruckmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;478.7;20170808;20260419;Digitalbarometer PTB 330 (ohne Anzeige, einfach);Luftdruckmessung, elektr.;eor;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --

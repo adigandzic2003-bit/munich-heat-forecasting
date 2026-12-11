@@ -1,0 +1,8 @@
+Stations_ID;Stationsname;Von_Datum;Bis_Datum
+  5404;Weihenstephan;18690101;20081109
+  5404;Weihenstephan-Dürnast;20081110;
+
+Stations_ID;Betreibername;Von_Datum;Bis_Datum
+  5404;Wetterdienst;18690101;19521110
+  5404;DWD;19521111;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --

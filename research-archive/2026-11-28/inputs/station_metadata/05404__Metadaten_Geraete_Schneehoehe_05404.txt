@@ -1,0 +1,16 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+5404;Weihenstephan;11.73;48.4;463;;19360701;19580831;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan;11.73;48.4;467;;19580901;19640731;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan;11.72;48.4;469;;19640801;19670531;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan;11.72;48.4;467;;19670601;19870131;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan;11.7;48.4;470;;19870201;20081109;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan-Dürnast;11.7;48.4;470;;20081110;20081116;Schneepegel;Schneehöhenmessung, manuell;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20081117;20090430;Ultraschall-Schneehöhenmesser SR50-G1;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20091013;20100516;Ultraschall-Schneehöhenmesser SR50-G1;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20101001;20110430;Ultraschall-Schneehöhenmesser SR50-G1;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20111001;20120501;Ultraschall-Schneehöhenmesser SR50-G1;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20121001;20130430;Ultraschall-Schneehöhenmesser SR50-G1;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2.3;20131001;20201206;Schneehöhensensor SHM 30;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2;20201207;20240707;Schneehöhensensor SHM 30;Schneehöhenmessung, elektr.;eor;
+5404;Weihenstephan-Dürnast;11.69;48.4;477.1;2;20240708;20260419;Schneehöhensensor SHM 31;Schneehöhenmessung, elektr.;eor;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --

@@ -1,0 +1,540 @@
+{
+  "01262": {
+    "source_file": "tageswerte_KL_01262_19920517_20251231_hist.zip",
+    "zip_sha256": "338fa1204729c280250970fd738963a1026812b74ffe3ddb147b9d579a397817",
+    "zip_members": [
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_01262.html",
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_01262.txt",
+      "Metadaten_Stationsname_Betreibername_01262.html",
+      "Metadaten_Stationsname_Betreibername_01262.txt",
+      "Metadaten_Parameter_klima_tag_01262.html",
+      "Metadaten_Parameter_klima_tag_01262.txt",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_01262.html",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_01262.txt",
+      "Metadaten_Geraete_Lufttemperatur_01262.html",
+      "Metadaten_Geraete_Lufttemperatur_01262.txt",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_01262.html",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_01262.txt",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_01262.html",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_01262.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_01262.html",
+      "Metadaten_Geraete_Niederschlagshoehe_01262.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_01262.html",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_01262.txt",
+      "Metadaten_Geraete_Rel_Feuchte_01262.html",
+      "Metadaten_Geraete_Rel_Feuchte_01262.txt",
+      "Metadaten_Geraete_Schneehoehe_01262.html",
+      "Metadaten_Geraete_Schneehoehe_01262.txt",
+      "Metadaten_Geraete_Sonnenscheindauer_01262.html",
+      "Metadaten_Geraete_Sonnenscheindauer_01262.txt",
+      "Metadaten_Geraete_Windgeschwindigkeit_01262.html",
+      "Metadaten_Geraete_Windgeschwindigkeit_01262.txt",
+      "Metadaten_Geraete_Windspitze_Maximum_01262.html",
+      "Metadaten_Geraete_Windspitze_Maximum_01262.txt",
+      "Metadaten_Geographie_01262.txt",
+      "Metadaten_Fehldaten_01262_19920517_20251231.html",
+      "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+      "Metadaten_Fehlwerte_01262_19920517_20251231.txt",
+      "produkt_klima_tag_19920517_20251231_01262.txt"
+    ],
+    "metadata": [
+      {
+        "original_filename": "Metadaten_Geraete_Luftdruck_Stationshoehe_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Luftdruck_Stationshoehe_01262.txt",
+        "sha256": "df634f13008853a285616f3461cc75a0d46fd635cba2add221d311bdd752fe91",
+        "bytes": 1309
+      },
+      {
+        "original_filename": "Metadaten_Stationsname_Betreibername_01262.txt",
+        "extracted_filename": "01262__Metadaten_Stationsname_Betreibername_01262.txt",
+        "sha256": "32e61818b82e3029357fe110ddc9f65c1dcc735120cb909fa770a8efdb9fbdf5",
+        "bytes": 201
+      },
+      {
+        "original_filename": "Metadaten_Parameter_klima_tag_01262.txt",
+        "extracted_filename": "01262__Metadaten_Parameter_klima_tag_01262.txt",
+        "sha256": "8d6b7c2d0b514e99fda368cf78724ec34eff5f0ff1739d590daced24c533bd14",
+        "bytes": 10261
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_01262.txt",
+        "sha256": "8423f8bb656f72a340c69ca6076ed35b4e3caa0b3192f6f3fc35f3094972503a",
+        "bytes": 542
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Lufttemperatur_01262.txt",
+        "sha256": "1d25ae1f3ac1c62add2c130f91b9173bf617f0dc6592a8a8b16c07e1c9821515",
+        "bytes": 536
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Maximum_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Lufttemperatur_Maximum_01262.txt",
+        "sha256": "1d25ae1f3ac1c62add2c130f91b9173bf617f0dc6592a8a8b16c07e1c9821515",
+        "bytes": 536
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Minimum_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Lufttemperatur_Minimum_01262.txt",
+        "sha256": "1d25ae1f3ac1c62add2c130f91b9173bf617f0dc6592a8a8b16c07e1c9821515",
+        "bytes": 536
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Niederschlagshoehe_01262.txt",
+        "sha256": "9a66a23f50a988f9872b22c57edc3a6b4f339e1874a4d6fbd6dfd5c0393f3b94",
+        "bytes": 664
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_Ind_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Niederschlagshoehe_Ind_01262.txt",
+        "sha256": "a85e1bc4f4662b72babab6fe73be586f1bc787ac4274e873ddcd59b84b0edebb",
+        "bytes": 787
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Rel_Feuchte_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Rel_Feuchte_01262.txt",
+        "sha256": "dc4f828388e72304328f96205bc28f89dead6703537df18e843083ed26dbca9c",
+        "bytes": 975
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Schneehoehe_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Schneehoehe_01262.txt",
+        "sha256": "dd057bf8624ddc3ff386baa54f35a85ece54f0661d74b9cc9653113dcec535f6",
+        "bytes": 889
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Sonnenscheindauer_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Sonnenscheindauer_01262.txt",
+        "sha256": "3c42f97ef197c706f40acc0eeb8430dae55bd6e31e3bf8b8e0723a5b23a1db6e",
+        "bytes": 944
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windgeschwindigkeit_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Windgeschwindigkeit_01262.txt",
+        "sha256": "b49a753c2a9303ecb1a11fd76d06a0be664417d83e39927161cf8aa35146b85d",
+        "bytes": 705
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windspitze_Maximum_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geraete_Windspitze_Maximum_01262.txt",
+        "sha256": "84545c5410efc8bc346027717b7699f3ca0007c8948e3914ca4315f9fbc328ad",
+        "bytes": 705
+      },
+      {
+        "original_filename": "Metadaten_Geographie_01262.txt",
+        "extracted_filename": "01262__Metadaten_Geographie_01262.txt",
+        "sha256": "8ab964c4b31be3f808379b266bea7b29eda66202bde78b780a0560af8fc0ddc1",
+        "bytes": 365
+      },
+      {
+        "original_filename": "Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "extracted_filename": "01262__Metadaten_Fehldaten_01262_19920517_20251231.txt",
+        "sha256": "1d69aa4c5259a70915324268c52315077f10039a9d8860e4671be84759bac85e",
+        "bytes": 25326
+      },
+      {
+        "original_filename": "Metadaten_Fehlwerte_01262_19920517_20251231.txt",
+        "extracted_filename": "01262__Metadaten_Fehlwerte_01262_19920517_20251231.txt",
+        "sha256": "e65c40937f6275003c98624d9685ec9b1729a08c0798042c2645dadfe10c5854",
+        "bytes": 22914
+      }
+    ],
+    "sample_days": {
+      "19930103": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "    3"
+      },
+      "20041231": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20050101": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20081122": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20081123": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20230820": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      },
+      "20250701": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      }
+    },
+    "product_rows_in_archive": 12282
+  },
+  "03379": {
+    "source_file": "tageswerte_KL_03379_19540601_20251231_hist.zip",
+    "zip_sha256": "0c6a4b938c2e777dab670555217119b3a00f5f30d5abbf27867634947eb78a97",
+    "zip_members": [
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_03379.html",
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_03379.txt",
+      "Metadaten_Stationsname_Betreibername_03379.html",
+      "Metadaten_Stationsname_Betreibername_03379.txt",
+      "Metadaten_Parameter_klima_tag_03379.html",
+      "Metadaten_Parameter_klima_tag_03379.txt",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_03379.html",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_03379.txt",
+      "Metadaten_Geraete_Lufttemperatur_03379.html",
+      "Metadaten_Geraete_Lufttemperatur_03379.txt",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_03379.html",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_03379.txt",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_03379.html",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_03379.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_03379.html",
+      "Metadaten_Geraete_Niederschlagshoehe_03379.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_03379.html",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_03379.txt",
+      "Metadaten_Geraete_Rel_Feuchte_03379.html",
+      "Metadaten_Geraete_Rel_Feuchte_03379.txt",
+      "Metadaten_Geraete_Schneehoehe_03379.html",
+      "Metadaten_Geraete_Schneehoehe_03379.txt",
+      "Metadaten_Geraete_Sonnenscheindauer_03379.html",
+      "Metadaten_Geraete_Sonnenscheindauer_03379.txt",
+      "Metadaten_Geraete_Windgeschwindigkeit_03379.html",
+      "Metadaten_Geraete_Windgeschwindigkeit_03379.txt",
+      "Metadaten_Geraete_Windspitze_Maximum_03379.html",
+      "Metadaten_Geraete_Windspitze_Maximum_03379.txt",
+      "Metadaten_Geographie_03379.txt",
+      "Metadaten_Fehldaten_03379_19540601_20251231.html",
+      "Metadaten_Fehldaten_03379_19540601_20251231.txt",
+      "Metadaten_Fehlwerte_03379_19540601_20251231.txt",
+      "produkt_klima_tag_19540601_20251231_03379.txt"
+    ],
+    "metadata": [
+      {
+        "original_filename": "Metadaten_Geraete_Luftdruck_Stationshoehe_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Luftdruck_Stationshoehe_03379.txt",
+        "sha256": "c437de3f536bd39c130bfbf1958e00bf26ec2e2253f594b8eeae85f3aa54c15a",
+        "bytes": 588
+      },
+      {
+        "original_filename": "Metadaten_Stationsname_Betreibername_03379.txt",
+        "extracted_filename": "03379__Metadaten_Stationsname_Betreibername_03379.txt",
+        "sha256": "9253f1677a96c193854996aed7d5124cd48ccece17f2a077d06d33e9078e5a25",
+        "bytes": 244
+      },
+      {
+        "original_filename": "Metadaten_Parameter_klima_tag_03379.txt",
+        "extracted_filename": "03379__Metadaten_Parameter_klima_tag_03379.txt",
+        "sha256": "08408321c2d71b250e53c7eec02e76703d30892ac54ae4c51e7352228eaaae2a",
+        "bytes": 12083
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_03379.txt",
+        "sha256": "202396d657a823b47cbab5aa0dd9e2d5f4859ff6cbffba57e2202a2b47cfd94d",
+        "bytes": 436
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Lufttemperatur_03379.txt",
+        "sha256": "fb3c50983e95a34e88b117aa9367e10feb23d3083aa49e09fa711d387170d862",
+        "bytes": 455
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Maximum_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Lufttemperatur_Maximum_03379.txt",
+        "sha256": "ef611f32fcfde9522d4f5a13a50f67cd446d3596329dc571030545bdf0228227",
+        "bytes": 434
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Minimum_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Lufttemperatur_Minimum_03379.txt",
+        "sha256": "e5b0b1693524085d8669447dc7cf28e5816ff0fe7ff52edf6c6fedb24dae75f6",
+        "bytes": 434
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Niederschlagshoehe_03379.txt",
+        "sha256": "9a7e04bfa8730cae3040cf8e4249d9580e6d09b54a51ded982f0bbe347476247",
+        "bytes": 539
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_Ind_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Niederschlagshoehe_Ind_03379.txt",
+        "sha256": "b5c638e7a1afd8157573e560a0023278100cd5146fc3c090a8b020dfc89d1363",
+        "bytes": 672
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Rel_Feuchte_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Rel_Feuchte_03379.txt",
+        "sha256": "a615166d5124d017db2aa1511cbb69c78fc89fffc56b46fe014359b68c5a2b9e",
+        "bytes": 637
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Schneehoehe_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Schneehoehe_03379.txt",
+        "sha256": "51bd3ba148687a4dceab5ebb55e65ec44b6bca112e3d16ed881449832363d1a6",
+        "bytes": 1431
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Sonnenscheindauer_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Sonnenscheindauer_03379.txt",
+        "sha256": "ec44f8934acad5c157e264cff47db516f2088ca8caa72b661fdd858923236dc9",
+        "bytes": 1094
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windgeschwindigkeit_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Windgeschwindigkeit_03379.txt",
+        "sha256": "4bca8fa79f117936aac920b85bcd77e6fd6d39a5a1e4a9b1d99b7bb95d4a132f",
+        "bytes": 578
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windspitze_Maximum_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geraete_Windspitze_Maximum_03379.txt",
+        "sha256": "4bca8fa79f117936aac920b85bcd77e6fd6d39a5a1e4a9b1d99b7bb95d4a132f",
+        "bytes": 578
+      },
+      {
+        "original_filename": "Metadaten_Geographie_03379.txt",
+        "extracted_filename": "03379__Metadaten_Geographie_03379.txt",
+        "sha256": "3a7672cc14a190f51013bdcdfd6a74ba5179364087323b7d91d1451bd948026f",
+        "bytes": 217
+      },
+      {
+        "original_filename": "Metadaten_Fehldaten_03379_19540601_20251231.txt",
+        "extracted_filename": "03379__Metadaten_Fehldaten_03379_19540601_20251231.txt",
+        "sha256": "a991e35a958c0298de24dfe7a52645cdb68e3b0b3b5cf8e0af7ea458b58283d2",
+        "bytes": 23115
+      },
+      {
+        "original_filename": "Metadaten_Fehlwerte_03379_19540601_20251231.txt",
+        "extracted_filename": "03379__Metadaten_Fehlwerte_03379_19540601_20251231.txt",
+        "sha256": "cdfe8ad8d0711560727b108fb36f0251c57fffb2feee7b5e8c1879b7f84558f3",
+        "bytes": 21105
+      }
+    ],
+    "sample_days": {
+      "19930103": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20041231": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20050101": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20081122": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20081123": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "   10"
+      },
+      "20230820": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      },
+      "20250701": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      }
+    },
+    "product_rows_in_archive": 26147
+  },
+  "05404": {
+    "source_file": "tageswerte_KL_05404_19360701_20251231_hist.zip",
+    "zip_sha256": "73cb32e9b1afb36482de1ad704bc98e03ba3758f4034f01c95bf6f12cc1c4532",
+    "zip_members": [
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_05404.html",
+      "Metadaten_Geraete_Luftdruck_Stationshoehe_05404.txt",
+      "Metadaten_Stationsname_Betreibername_05404.html",
+      "Metadaten_Stationsname_Betreibername_05404.txt",
+      "Metadaten_Parameter_klima_tag_05404.html",
+      "Metadaten_Parameter_klima_tag_05404.txt",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_05404.html",
+      "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_05404.txt",
+      "Metadaten_Geraete_Lufttemperatur_05404.html",
+      "Metadaten_Geraete_Lufttemperatur_05404.txt",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_05404.html",
+      "Metadaten_Geraete_Lufttemperatur_Maximum_05404.txt",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_05404.html",
+      "Metadaten_Geraete_Lufttemperatur_Minimum_05404.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_05404.html",
+      "Metadaten_Geraete_Niederschlagshoehe_05404.txt",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_05404.html",
+      "Metadaten_Geraete_Niederschlagshoehe_Ind_05404.txt",
+      "Metadaten_Geraete_Rel_Feuchte_05404.html",
+      "Metadaten_Geraete_Rel_Feuchte_05404.txt",
+      "Metadaten_Geraete_Schneehoehe_05404.html",
+      "Metadaten_Geraete_Schneehoehe_05404.txt",
+      "Metadaten_Geraete_Sonnenscheindauer_05404.html",
+      "Metadaten_Geraete_Sonnenscheindauer_05404.txt",
+      "Metadaten_Geraete_Windgeschwindigkeit_05404.html",
+      "Metadaten_Geraete_Windgeschwindigkeit_05404.txt",
+      "Metadaten_Geraete_Windspitze_Maximum_05404.html",
+      "Metadaten_Geraete_Windspitze_Maximum_05404.txt",
+      "Metadaten_Geographie_05404.txt",
+      "Metadaten_Fehldaten_05404_19360701_20251231.html",
+      "Metadaten_Fehldaten_05404_19360701_20251231.txt",
+      "Metadaten_Fehlwerte_05404_19360701_20251231.txt",
+      "produkt_klima_tag_19360701_20251231_05404.txt"
+    ],
+    "metadata": [
+      {
+        "original_filename": "Metadaten_Geraete_Luftdruck_Stationshoehe_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Luftdruck_Stationshoehe_05404.txt",
+        "sha256": "1eda584509ffdbaddd14baeb11da0035fe0b734c24ce354f2cc2d751f8eec33c",
+        "bytes": 619
+      },
+      {
+        "original_filename": "Metadaten_Stationsname_Betreibername_05404.txt",
+        "extracted_filename": "05404__Metadaten_Stationsname_Betreibername_05404.txt",
+        "sha256": "92c014504e91a3e48fc3dbb7ee5b9594c11e4d07335ff7b13d7dc357ec17e7ef",
+        "bytes": 282
+      },
+      {
+        "original_filename": "Metadaten_Parameter_klima_tag_05404.txt",
+        "extracted_filename": "05404__Metadaten_Parameter_klima_tag_05404.txt",
+        "sha256": "7b3255286fedd2a8d3264d109b816b4cdd075f47119d7afe94a44de18dca10aa",
+        "bytes": 12719
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Lufttemp_Am_Erdb_Minimum_05404.txt",
+        "sha256": "aeb15545dcb08b44e0c43c7313066dcd3b37e229a164af16321009ac6add56a8",
+        "bytes": 852
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Lufttemperatur_05404.txt",
+        "sha256": "1cbfcb647212e9c6b9d2b1f0e2bdc4e68dc785195d09a4d70a40e801d3d9ea2d",
+        "bytes": 955
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Maximum_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Lufttemperatur_Maximum_05404.txt",
+        "sha256": "bbc5e90a4657d55000fd14a6c83f577689880ce9970ca7c48c7fa7723a49ae76",
+        "bytes": 850
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Lufttemperatur_Minimum_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Lufttemperatur_Minimum_05404.txt",
+        "sha256": "ede05ba39d17078bcb3b97f96a1db041dccad90698292b40eea0a5707571d68f",
+        "bytes": 850
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Niederschlagshoehe_05404.txt",
+        "sha256": "9e581fbbaf438d6d078e7d25a21c6446a398815dd4ec39dece7eeb202bb3d0ed",
+        "bytes": 1016
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Niederschlagshoehe_Ind_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Niederschlagshoehe_Ind_05404.txt",
+        "sha256": "7df1798d7cff0860e939087313274b33aa85fe4f8b034fab659fb8b6ad100d05",
+        "bytes": 334
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Rel_Feuchte_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Rel_Feuchte_05404.txt",
+        "sha256": "2490658e58c4af999cab231b72517dfb7aca74978fb7f0b02df212fd5578abfb",
+        "bytes": 989
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Schneehoehe_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Schneehoehe_05404.txt",
+        "sha256": "90034a5ed1caeacb795b49bcfd5a933874a204527dce3c63088ecd2c61ae0bda",
+        "bytes": 1863
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Sonnenscheindauer_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Sonnenscheindauer_05404.txt",
+        "sha256": "1abb5d4af50cc7818bd5931fd1e2a722913e59167ccf5f64a4422b4224a70ce9",
+        "bytes": 1676
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windgeschwindigkeit_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Windgeschwindigkeit_05404.txt",
+        "sha256": "30848f93f47979d0706498f19050459aa79f79d5b6e24d75eea8c509279405f8",
+        "bytes": 691
+      },
+      {
+        "original_filename": "Metadaten_Geraete_Windspitze_Maximum_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geraete_Windspitze_Maximum_05404.txt",
+        "sha256": "30848f93f47979d0706498f19050459aa79f79d5b6e24d75eea8c509279405f8",
+        "bytes": 691
+      },
+      {
+        "original_filename": "Metadaten_Geographie_05404.txt",
+        "extracted_filename": "05404__Metadaten_Geographie_05404.txt",
+        "sha256": "0280dbeaba944a302c103ab9a7ec880b8c37b7b0196374a1bdb1fa15528f9357",
+        "bytes": 603
+      },
+      {
+        "original_filename": "Metadaten_Fehldaten_05404_19360701_20251231.txt",
+        "extracted_filename": "05404__Metadaten_Fehldaten_05404_19360701_20251231.txt",
+        "sha256": "55ec254fd4c933c64d7ba0034f46e3e49b07139818f24399e5074d20580f1bb5",
+        "bytes": 57888
+      },
+      {
+        "original_filename": "Metadaten_Fehlwerte_05404_19360701_20251231.txt",
+        "extracted_filename": "05404__Metadaten_Fehlwerte_05404_19360701_20251231.txt",
+        "sha256": "2ae36ae3efe2c947ebb3ad797e2488bb751bcca8bbac4ea3568d710d88e8ee8d",
+        "bytes": 54873
+      }
+    ],
+    "sample_days": {
+      "19930103": {
+        "TXK": null,
+        "QN_4": "   10",
+        "QN_3": "-999"
+      },
+      "20041231": {
+        "TXK": null,
+        "QN_4": "    3",
+        "QN_3": "-999"
+      },
+      "20081122": {
+        "TXK": null,
+        "QN_4": "-999",
+        "QN_3": "   10"
+      },
+      "20081123": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      },
+      "20230820": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      },
+      "20250701": {
+        "TXK": null,
+        "QN_4": "    9",
+        "QN_3": "   10"
+      }
+    },
+    "product_rows_in_archive": 31284
+  }
+}
