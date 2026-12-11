@@ -8,7 +8,7 @@
 | 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Structural audit passed — semantic gate open |
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging verified — typed dataset pending |
 | 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics functions: five tests passed — solar geometry pending |
-| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype implemented — synthetic tests pending |
+| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype — synthetic CI passed; real reconciliation pending |
 | 08 | Baselines | development scores and common sample manifest | Pending |
 | 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
 | 10 | Physics-guided ML | matched ablations, constraint tests | Pending |
@@ -35,3 +35,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-11 independent continuation review: GitHub Actions job and step conclusions independently retrieved for WP04 run 48795206742, WP05 run 48795698030 and WP06 run 48796205871; all returned success, including quality unit tests, archive audit, staging build and physics unit tests. This confirms recorded CI status, not a fresh execution or independent numerical reconciliation. WP07 source and six synthetic test cases reviewed; fresh test execution not confirmed. WP04 interval/instrument semantics and WP05 typed reconciliation remain blockers. No training or gate override authorized. Next: verify core station metadata and run WP07 synthetic CI before advancing.
 
 2026-12-11 WP07 independent regression addition: commit 44f072fc3bcf636e3106c4da182416bcfed16d97 adds spring/autumn DST transition tests for all 12 target horizons, lag alignment and rejection of local-time input. Push workflow lookup returned no runs at verification time; execution not confirmed. WP07 remains partial and WP04/WP05 gates remain open. No model fitting.
+
+2026-12-11 WP07: push workflow 48815336995 for 44f072f completed successfully; job 150089389096 feature-tests and unittest discovery step confirmed successful. This closes the outstanding synthetic CI check only. WP04 semantic review, WP05 typed reconciliation, WP06 solar geometry and real WP07 artifact remain open. No training authorized.
