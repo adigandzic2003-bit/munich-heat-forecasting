@@ -1,0 +1,26 @@
+name: V2 hourly feasibility
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/audit_hourly_feasibility.py', '.github/workflows/hourly-feasibility.yml', 'tests/test_hourly_feasibility.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_feasibility.py
+      - run: python scripts/audit_hourly_feasibility.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hourly-feasibility
+          path: hourly_feasibility.json
