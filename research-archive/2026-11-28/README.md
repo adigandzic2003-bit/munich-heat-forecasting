@@ -9,6 +9,6 @@ This branch retains **the exact original GitHub Actions artifact** from the succ
 - **Restore:** run `bash research-archive/2026-11-28/restore.sh` from the repository root.
 - A normal `git clone` of this branch fetches the 14 raw binary parts; the script concatenates them and verifies SHA-256 before extracting.
 - GitHub's raw data and models are stored in this *separate archival branch*, not in the primary source-code branch.
-- **Limit:** This ZIP is the historical `outputs/` artifact. It does NOT contain the three original DWD ZIP input archives or `data/processed/*.parquet`. Original ZIP names and SHA-256 hashes are in `outputs/provenance.json`; rerun the source pipeline with hash matching to reconstruct those intermediates.
+- **Source data now archived separately:** This particular ZIP contains only the historical `outputs/`. The same archival branch additionally contains the three **exact SHA-256-matching original DWD ZIPs** in `inputs/raw/`, two **regenerated** Parquet tables in `inputs/processed/`, and a checksum manifest at `inputs/INPUTS_ARCHIVE_MANIFEST.json`. The original files are independently restorable; parquet bytes were regenerated rather than copied from the original runner. DWD station histories and raw TXK sample checks are in `inputs/station_metadata/`.
 - DWD data attribution: Deutscher Wetterdienst, Climate Data Center, historical daily KL observations (CC BY 4.0).
 - Retrospective research only, not a live operational warning model.
