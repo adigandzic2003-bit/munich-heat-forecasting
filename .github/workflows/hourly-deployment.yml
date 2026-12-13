@@ -1,0 +1,21 @@
+name: V2 deployment smoke
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['Dockerfile.hourly','requirements-hourly.txt','scripts/hourly_product.py','scripts/hourly_replay.py','scripts/hourly_dashboard.html','scripts/check_hourly_http.py','.github/workflows/hourly-deployment.yml']
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -f Dockerfile.hourly -t weather-research .
+      - run: |
+          docker run -d --name weather-research -p 127.0.0.1:8000:8000 weather-research
+          trap 'docker logs weather-research; docker rm -f weather-research' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/api/v1/health
+          python scripts/check_hourly_http.py

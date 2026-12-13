@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
                 except (ValueError,TypeError):
                     self.send_json(400,{"status":"invalid_issue","forecasts":[]})
         elif path=="/api/v1/forecast": self.send_json(*forecast())
-        elif path=="/api/v1/health": self.send_json(200,{"status":"research_demo","production_ready":False})
+        elif path=="/api/v1/health": self.send_json(200,{"status":"retrospective_replay" if self.replay is not None else "research_demo","production_ready":False})
         elif path=="/api/v1/source": self.send_json(200,probe())
         else: self.send_json(404,{"error":"not found"})
 
@@ -61,6 +61,7 @@ if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8000)
     p.add_argument("--features");p.add_argument("--experiments")
+    p.add_argument("--host",choices=["127.0.0.1","0.0.0.0"],default="127.0.0.1")
     p.add_argument("--approval",default="docs/v2/core_release.json")
     p.add_argument("--delay",type=int,choices=[1,2,6],default=2)
     args=p.parse_args()
@@ -71,4 +72,4 @@ if __name__=="__main__":
         except ImportError:
             from hourly_replay import Replay
         Handler.replay=Replay(args.features,args.experiments,args.approval,args.delay)
-    ThreadingHTTPServer(("127.0.0.1",args.port),Handler).serve_forever()
+    ThreadingHTTPServer((args.host,args.port),Handler).serve_forever()
