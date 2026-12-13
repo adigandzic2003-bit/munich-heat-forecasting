@@ -11,3 +11,5 @@ WP21: integrated deployment and browser acceptance remain open.
 WP22: final release freeze remains open. No merge into main.
 
 WP17 follow-up: reproducible cross-station contextual review of every flagged temperature jump added. Peer threshold 2 °C is exploratory, not proof of meteorological validity. Retain all flags, export explicit pending dispositions. CI results pending; no scientific release.
+
+Verified run 49108151666: 44 flags reconciled, 6 concurrent strong, 20 same-direction peer support, 18 weak/opposing; no deletion. Full feature export 149016 hours, three delays passed. Added matched local-only baseline (same selected family and sample) and paired UTC-day bootstrap delta MAE for physics and spatial ablations; temporal dependence across days remains a limitation. No scientific approval or empirical metrics. CI pending.

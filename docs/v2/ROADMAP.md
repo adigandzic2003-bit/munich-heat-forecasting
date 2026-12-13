@@ -67,3 +67,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 Phase 6: verified latest prior CI success, documented DWD reference-time evidence and daily recent archive limitation. Added gated real training matrix and model persistence code. No scientific approval or actual real training. See PHASE6_FINAL_ENGINEERING.md.
 
 2026-12-13 WP17: contextual jump review, exact flag reconciliation and regression tests added to pinned archive staging CI. All observations retained; scientific release remains pending. New CI not yet verified.
+
+2026-12-13: WP17 run 49108151666 / job 151061472327 passed 23 tests and full feature export. 44 flags: 6 concurrent strong, 20 same-direction peer support, 18 weak/opposing; zero deletions. WP18/19 local-only matched ablation and paired day-block uncertainty implemented; fresh CI pending. Scientific release remains pending, no actual training.

@@ -50,6 +50,19 @@ def block_interval(y,p,index,seed=42):
         samples.append(float(sums[draw].sum()/counts[draw].sum()))
     return [float(x) for x in np.quantile(samples,[.025,.975])]
 
+def paired_mae_interval(y, plain, guided, index, seed=42):
+    """Paired UTC-day bootstrap of guided minus plain absolute error."""
+    delta=np.abs(np.asarray(guided)-np.asarray(y))-np.abs(np.asarray(plain)-np.asarray(y))
+    days=pd.Series(delta,index=index).groupby(index.floor("D")).agg(["sum","count"])
+    if len(days)<2: return None
+    rng=np.random.default_rng(seed)
+    sums=days["sum"].to_numpy(); counts=days["count"].to_numpy()
+    values=[]
+    for _ in range(500):
+        draw=rng.integers(0,len(days),len(days))
+        values.append(float(sums[draw].sum()/counts[draw].sum()))
+    return {"delta_mae":float(delta.mean()),"ci95":[float(x) for x in np.quantile(values,[.025,.975])],"blocks":len(days)}
+
 def evaluate_one(f,y,s,field,horizon,delay,artifact_path=None):
     """Common rows, train-only fit, early validation selection, late calibration."""
     if not f.index.equals(y.index) or not f.index.equals(s.index):
@@ -82,10 +95,13 @@ def evaluate_one(f,y,s,field,horizon,delay,artifact_path=None):
     winner=min(dev,key=lambda n:dev[n]["mae"])
     guided=models()[winner]().fit(f.loc[train],target[train])
     base=fitted[winner]
+    local_cols=[c for c in plain if not c.startswith(("01262_","spatial_"))]
+    local=models()[winner]().fit(f.loc[train,local_cols],target[train])
     predictors={
         "persistence": lambda mask:persistence[mask].to_numpy(),
         "climatology":lambda mask:climatology(target[train],f.index[mask],horizon),
         "ml_plain":lambda mask:base.predict(f.loc[mask,plain]),
+        "ml_local":lambda mask:local.predict(f.loc[mask,local_cols]),
         "ml_physics":lambda mask:guided.predict(f.loc[mask]),
     }
     # Expanding-window development backtest: fixed winning family is NOT
@@ -119,6 +135,10 @@ def evaluate_one(f,y,s,field,horizon,delay,artifact_path=None):
         predictions[name+"_projected"]=projected
         predictions[name+"_lower"]=p-radius
         predictions[name+"_upper"]=p+radius
+    result["paired_ablations"]={
+        "physics_minus_plain":paired_mae_interval(predictions.observed,predictions.ml_plain,predictions.ml_physics,predictions.index),
+        "airport_minus_local":paired_mae_interval(predictions.observed,predictions.ml_local,predictions.ml_plain,predictions.index),
+    }
     if artifact_path is not None:
         import joblib
         # Select the deployment variant on early validation only, not test scores.

@@ -1,10 +1,17 @@
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.hourly_ml_evaluation import metrics, interval_radius, climatology, evaluate_one, synthetic_wide
+from scripts.hourly_ml_evaluation import metrics, interval_radius, climatology, evaluate_one, synthetic_wide, paired_mae_interval
 from scripts.build_hourly_feature_artifacts import feature_bundle
 
 class EvaluationTests(unittest.TestCase):
+    def test_paired_interval(self):
+        ix=pd.date_range("2020-01-01",periods=72,freq="h",tz="UTC")
+        y=np.zeros(72)
+        result=paired_mae_interval(y,np.ones(72)*2,np.ones(72),ix)
+        self.assertEqual(result["delta_mae"],-1)
+        self.assertEqual(result["ci95"],[-1,-1])
+        self.assertEqual(result["blocks"],3)
     def test_metrics(self):
         self.assertEqual(metrics([1,2],[2,1])["mae"],1)
         self.assertEqual(metrics([1,2],[2,1])["bias"],0)
