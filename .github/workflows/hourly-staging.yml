@@ -2,7 +2,7 @@ name: V2 hourly staging
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/build_hourly_staging.py', 'scripts/build_retrospective_core.py', 'tests/test_retrospective_core.py', '.github/workflows/hourly-staging.yml']
+    paths: ['scripts/build_hourly_staging.py', 'scripts/build_hourly_feature_artifacts.py', 'tests/test_hourly_feature_artifacts.py', 'scripts/hourly_features.py', 'scripts/hourly_physics.py', 'scripts/build_retrospective_core.py', 'tests/test_retrospective_core.py', '.github/workflows/hourly-staging.yml']
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,8 @@ jobs:
       - run: python scripts/build_hourly_staging.py archived/research-archive/2026-12-11/hourly docs/v2/hourly_source_manifest.json hourly_staging
       - run: python -m unittest discover -s tests -p test_retrospective_core.py
       - run: python scripts/build_retrospective_core.py hourly_staging/station_hour_staging.parquet hourly_staging/core
+      - run: python -m unittest discover -s tests -p 'test_hourly_*.py'
+      - run: python scripts/build_hourly_feature_artifacts.py hourly_staging/core/retrospective_core.parquet hourly_staging/features
       - uses: actions/upload-artifact@v4
         if: always()
         with:
