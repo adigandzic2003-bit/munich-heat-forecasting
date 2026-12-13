@@ -28,7 +28,7 @@
 
 | 23 | Live Data Engineering | source audit, overlap, observed availability | Candidate audit implemented; CI and prospective gate pending |
 | 24 | Live ML Inference | validated features and model output | Offline candidate inference implemented; actual source and model acceptance pending |
-| 25 | Cloud Infrastructure & Automation | free KV/Worker and hourly workflow | Planned |
+| 25 | Cloud Infrastructure & Automation | free KV/Worker and hourly workflow | Read-only Worker contract implemented; provisioning and scheduled publishing pending |
 | 26 | KitePages Dashboard | bilingual live UI and freshness | Planned |
 | 27 | Deployment & Final Acceptance | public E2E and cost validation | Planned |
 
