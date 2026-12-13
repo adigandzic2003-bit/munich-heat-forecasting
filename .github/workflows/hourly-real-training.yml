@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas==2.2.3 numpy==1.26.4 pyarrow==19.0.1 scikit-learn==1.6.1
+      - run: pip install -r requirements-hourly.txt
       - run: mv approved_source/features features
       - run: |
           python -c "from scripts.hourly_real_training import require_release,load_bundle; require_release('features','docs/v2/core_release.json'); [load_bundle('features',d) for d in (1,2,6)]"
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas==2.2.3 numpy==1.26.4 pyarrow==19.0.1 scikit-learn==1.6.1
+      - run: pip install -r requirements-hourly.txt
       - run: python scripts/hourly_real_training.py --features features --out result --delay ${{ matrix.delay }} --field ${{ matrix.field }} --horizon ${{ matrix.horizon }}
         env:
           OMP_NUM_THREADS: '2'

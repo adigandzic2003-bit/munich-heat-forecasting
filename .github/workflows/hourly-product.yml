@@ -2,7 +2,7 @@ name: V2 product prototype
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/hourly_live.py','scripts/hourly_replay.py','tests/test_hourly_replay.py','scripts/hourly_product.py','scripts/hourly_dashboard.html','tests/test_hourly_product.py','.github/workflows/hourly-product.yml']
+    paths: ['requirements-hourly.txt','scripts/hourly_live.py','scripts/hourly_replay.py','tests/test_hourly_replay.py','scripts/hourly_product.py','scripts/hourly_dashboard.html','tests/test_hourly_product.py','.github/workflows/hourly-product.yml']
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas==2.2.3 numpy==1.26.4 pyarrow==19.0.1 scikit-learn==1.6.1
+      - run: pip install -r requirements-hourly.txt
       - run: python -m unittest discover -s tests -p test_hourly_product.py
       - run: python -m unittest discover -s tests -p test_hourly_replay.py
       - run: |

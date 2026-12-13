@@ -23,6 +23,10 @@ def collect(root, manifest_hash):
         if x["status"]!="RETROSPECTIVE_ASSUMED_DELAY_NOT_OPERATIONAL" or x["manifest_sha256"]!=manifest_hash: raise ValueError("unapproved result provenance")
         for file,field in (("model.joblib","model_sha256"),("predictions.parquet","predictions_sha256")):
             if sha(path.parent/file)!=x[field]: raise ValueError("artifact hash mismatch")
+        if set(x["paired_ablations"])!={"physics_minus_plain","airport_minus_local"}:
+            raise ValueError("incomplete paired comparison")
+        if x["winner"] not in {"ridge","forest","hist"} or x["selected_variant"] not in {"plain","physics"}:
+            raise ValueError("invalid model selection metadata")
         if set(x["test"])!=MODELS: raise ValueError("incomplete model comparison")
         seen.add(key)
         base=dict(delay=key[0],field=key[1],horizon=key[2])
@@ -30,7 +34,7 @@ def collect(root, manifest_hash):
             if m["n"]!=x["sample_counts"]["test"] or not all(math.isfinite(m[k]) for k in ("mae","rmse","bias","empirical_coverage")): raise ValueError("invalid test scores")
             scores.append({**base,"model":name,**{k:m[k] for k in ("n","mae","rmse","bias","empirical_coverage","mean_interval_width")}})
         for name,m in x["paired_ablations"].items():
-            if m is None: raise ValueError("missing paired uncertainty")
+            if m is None or len(m["ci95"])!=2 or not all(math.isfinite(v) for v in [m["delta_mae"],*m["ci95"]]) or m["ci95"][0]>m["ci95"][1] or m["blocks"]<2: raise ValueError("invalid paired uncertainty")
             ablations.append({**base,"comparison":name,"delta_mae":m["delta_mae"],"lower":m["ci95"][0],"upper":m["ci95"][1],"blocks":m["blocks"]})
         inventory.append({**base,"winner":x["winner"],"variant":x["selected_variant"],"model_sha256":x["model_sha256"]})
     if seen!=EXPECTED: raise ValueError(f"incomplete matrix: {len(seen)}/72")

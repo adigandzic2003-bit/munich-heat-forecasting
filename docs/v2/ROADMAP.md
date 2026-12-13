@@ -81,3 +81,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP22: 12/72 real experiments succeeded, 4 active, 56 queued. Product CI 49108976582 passed. Docker CI 49108976588 built image but HTTP startup reset (curl 56); corrected readiness retry, rerun pending. Added final inventory and push-triggered evaluation/replay workflow, final checklist and V2 README links. No freeze or final release.
 
 2026-12-13 WP22 continuation: 13/72 training experiments succeeded, 4 active, 55 queued. Corrected Docker run 49109302441 in progress. Added automated Chromium desktop/mobile checks and screenshots to demo and real replay workflows; actual verification pending.
+
+2026-12-13 final audit: Docker rerun 49109302441 passed; browser run 49109404392 failed unsupported Ubuntu 26.04. Pin browser runners to Ubuntu 24.04; align runtime dependencies to successful training job 151062943630 log. Add complete matrix and tamper rejection tests to regular ML CI. 20/72 training jobs successful, four active, 48 queued. Fresh CI pending; no final release.
