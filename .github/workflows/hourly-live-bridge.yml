@@ -2,7 +2,7 @@ name: V2 candidate live bridge
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/hourly_live_bridge.py','tests/test_hourly_live_bridge.py','.github/workflows/hourly-live-bridge.yml']
+    paths: ['scripts/hourly_live.py','scripts/hourly_conditions.py','tests/test_hourly_conditions.py','scripts/hourly_live_bridge.py','tests/test_hourly_live_bridge.py','.github/workflows/hourly-live-bridge.yml']
 permissions:
   contents: read
 jobs:
@@ -18,10 +18,14 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements-hourly.txt
       - run: python -m unittest discover -s tests -p test_hourly_live_bridge.py
+      - run: python -m unittest discover -s tests -p test_hourly_conditions.py
       - run: python -m scripts.hourly_live_bridge --out bridge-evidence
+      - run: python -m scripts.hourly_conditions
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: candidate-live-bridge
-          path: bridge-evidence/
+          path: |
+            bridge-evidence/
+            poi-evidence/
           retention-days: 7

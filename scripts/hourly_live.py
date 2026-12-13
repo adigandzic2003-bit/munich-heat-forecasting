@@ -3,6 +3,8 @@ import csv
 import io
 import re
 import zipfile
+import time
+from urllib.error import URLError
 from datetime import datetime, timezone
 from urllib.request import urlopen
 
@@ -10,8 +12,14 @@ BASE="https://opendata.dwd.de/climate_environment/CDC/observations_germany/clima
 STATIONS=("03379","01262")
 
 def fetch(url):
-    with urlopen(url,timeout=20) as response:
-        data=response.read(12_000_001)
+    for attempt in range(3):
+        try:
+            with urlopen(url,timeout=20) as response:
+                data=response.read(12_000_001)
+            break
+        except (TimeoutError, URLError, OSError):
+            if attempt==2: raise
+            time.sleep(2**attempt)
     if len(data)>12_000_000: raise ValueError("archive too large")
     return data
 

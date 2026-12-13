@@ -95,3 +95,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP27: all 72 training jobs successful, source audit and candidate inference/Worker tests passed. Trigger final retrospective evaluation and 90-day artifact preservation. Live gate remains closed: no complete hourly-only window, candidate feed equivalence/latency pending. See WP27_ACCEPTANCE.md.
 
 2026-12-13 WP27 continuation: evaluation run 49111538918 in progress. Added candidate source bridge with official hourly precedence, minute-50 alignment, conflict detection, complete cutoff windows and real feature generation check. CI pending. No operational approval or paid resources.
+
+2026-12-13: retrospective evaluation 49111538918 passed real replay HTTP/browser tests; preservation artifact 16674663797 and evaluation 16675346066 uploaded for 90 days. Candidate bridge 49111650095 passed tests but city now source timed out and no complete two-station window. Added bounded fetch retries, DWD POI 1–31 condition-code mapping to ten visual categories, independent observation freshness and station checks. Actual feed verification pending; no operational or publication gate override.
