@@ -26,6 +26,12 @@
 | 21 | Deployment and E2E | verified integrated release | Container and HTTP smoke implemented; real replay pending |
 | 22 | Final Code Acceptance | code freeze, reproducibility archive | Evidence inventory and acceptance workflow implemented; final release pending |
 
+| 23 | Live Data Engineering | source audit, overlap, observed availability | Candidate audit implemented; CI and prospective gate pending |
+| 24 | Live ML Inference | validated features and model output | Planned |
+| 25 | Cloud Infrastructure & Automation | free KV/Worker and hourly workflow | Planned |
+| 26 | KitePages Dashboard | bilingual live UI and freshness | Planned |
+| 27 | Deployment & Final Acceptance | public E2E and cost validation | Planned |
+
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
 
 2026-12-11: WP01 established from audit branch c0bbdc0; main and archive untouched. No new data acquired or model executed. Config is a design contract, not executable yet.

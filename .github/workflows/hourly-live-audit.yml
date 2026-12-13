@@ -1,0 +1,25 @@
+name: V2 live source audit
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_live_audit.py','tests/test_hourly_live_audit.py','.github/workflows/hourly-live-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_live_audit.py
+      - run: python -m scripts.hourly_live_audit --out live-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-source-candidate-evidence
+          path: live-evidence/
+          retention-days: 7
