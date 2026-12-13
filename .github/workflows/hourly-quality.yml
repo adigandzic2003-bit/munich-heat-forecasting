@@ -2,7 +2,7 @@ name: V2 independent hourly quality
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/audit_hourly_quality.py', 'tests/test_hourly_quality.py', '.github/workflows/hourly-quality.yml']
+    paths: ['scripts/audit_hourly_quality.py', 'scripts/audit_core_metadata.py', 'tests/test_core_metadata.py', 'tests/test_hourly_quality.py', '.github/workflows/hourly-quality.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_hourly_quality.py
+      - run: python -m unittest discover -s tests -p test_core_metadata.py -v
+      - run: python scripts/audit_core_metadata.py archived/research-archive/2026-12-11/hourly docs/v2/hourly_source_manifest.json hourly_quality
       - run: python scripts/audit_hourly_quality.py archived/research-archive/2026-12-11/hourly hourly_quality docs/v2/hourly_source_manifest.json
       - uses: actions/upload-artifact@v4
         if: always()
