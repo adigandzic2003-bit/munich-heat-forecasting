@@ -55,7 +55,7 @@ def feature_bundle(wide, delay, calendar=None):
 def export(core_path,out):
     core_path,out = Path(core_path),Path(out)
     wide = core_wide(pd.read_parquet(core_path))
-    expected = pd.date_range("2009-01-01",TEST_END,freq="h",inclusive="left",tz="UTC")
+    expected = pd.date_range("2009-01-01T00:00:00Z",TEST_END,freq="h",inclusive="left",tz="UTC")
     if not wide.index.equals(expected):
         raise ValueError("unexpected study grid")
     calendar = calendar_features(wide.index)
