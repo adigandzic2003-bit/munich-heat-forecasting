@@ -50,7 +50,7 @@ def block_interval(y,p,index,seed=42):
         samples.append(float(sums[draw].sum()/counts[draw].sum()))
     return [float(x) for x in np.quantile(samples,[.025,.975])]
 
-def evaluate_one(f,y,s,field,horizon,delay):
+def evaluate_one(f,y,s,field,horizon,delay,artifact_path=None):
     """Common rows, train-only fit, early validation selection, late calibration."""
     if not f.index.equals(y.index) or not f.index.equals(s.index):
         raise ValueError("misaligned input")
@@ -119,6 +119,18 @@ def evaluate_one(f,y,s,field,horizon,delay):
         predictions[name+"_projected"]=projected
         predictions[name+"_lower"]=p-radius
         predictions[name+"_upper"]=p+radius
+    if artifact_path is not None:
+        import joblib
+        # Select the deployment variant on early validation only, not test scores.
+        variants={"plain":base,"physics":guided}
+        cols={"plain":plain,"physics":list(f.columns)}
+        scores={k:metrics(target[select],m.predict(f.loc[select,cols[k]]))["mae"] for k,m in variants.items()}
+        choice=min(scores,key=scores.get)
+        model=variants[choice]
+        radius=interval_radius(target[calibrate],model.predict(f.loc[calibrate,cols[choice]]))
+        joblib.dump({"model":model,"columns":cols[choice],"field":field,"horizon":horizon,"delay":delay,"radius":radius,"variant":choice},artifact_path,compress=3)
+        result["selected_variant"]=choice
+        result["variant_development_mae"]=scores
     return result,predictions
 
 def synthetic_wide():

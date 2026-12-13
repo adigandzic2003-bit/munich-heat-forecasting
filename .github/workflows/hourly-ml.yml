@@ -2,7 +2,7 @@ name: V2 synthetic ML evaluation
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/hourly_ml_evaluation.py','tests/test_hourly_ml_evaluation.py','.github/workflows/hourly-ml.yml','scripts/build_hourly_feature_artifacts.py']
+    paths: ['scripts/hourly_ml_evaluation.py','scripts/hourly_real_training.py','tests/test_hourly_real_training.py','tests/test_hourly_ml_evaluation.py','.github/workflows/hourly-ml.yml','scripts/build_hourly_feature_artifacts.py']
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_hourly_ml_evaluation.py
         env:
           OMP_NUM_THREADS: '2'
+      - run: python -m unittest discover -s tests -p test_hourly_real_training.py
       - run: python scripts/hourly_ml_evaluation.py --synthetic --smoke --out synthetic_results
         env:
           OMP_NUM_THREADS: '2'

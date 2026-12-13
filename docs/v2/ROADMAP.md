@@ -18,6 +18,14 @@
 | 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Local demo implemented; CI pending |
 | 15 | Acceptance/report | end-to-end verification and handoff | Interim report and fail-closed diagnostic implemented; final acceptance open |
 
+| 16 | Technical Stabilization | integrated dependencies and regression tests | In progress |
+| 17 | Final Data Acceptance | reviewed semantics and anomaly evidence | In progress; release pending |
+| 18 | Real Model Training | approved features, 72 cloud experiments, models | Gated workflow implemented; no real fitting |
+| 19 | Scientific Evaluation | paired ablations and empirical report | Partial implementation |
+| 20 | Product Integration | real inference and timely source | Open |
+| 21 | Deployment and E2E | verified integrated release | Open |
+| 22 | Final Code Acceptance | code freeze, reproducibility archive | Open |
+
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
 
 2026-12-11: WP01 established from audit branch c0bbdc0; main and archive untouched. No new data acquired or model executed. Config is a design contract, not executable yet.
@@ -55,3 +63,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: Phase 3 synthetic CI 49107027339 passed. Phase 2 real export CI 49106791752 failed mixed timezone boundaries; corrected cb55441, rerun pending. WP12–14 source probe, versioned demo API, dashboard and tests implemented, CI pending. No production inference or deployment. See WP12_WP14_PRODUCT.md.
 
 2026-12-13 WP15: inspected runs 49107128009 (floating-point exact equality failure), 49107128013 (sklearn missing in staging test discovery), 49107211485 (product tests and HTTP smoke passed). Scoped staging test discovery and made ML numeric regression tolerance explicit; reruns pending. Interim scientific report and fail-closed acceptance diagnostic added. No scientific or production release, no main merge.
+
+2026-12-13 Phase 6: verified latest prior CI success, documented DWD reference-time evidence and daily recent archive limitation. Added gated real training matrix and model persistence code. No scientific approval or actual real training. See PHASE6_FINAL_ENGINEERING.md.
