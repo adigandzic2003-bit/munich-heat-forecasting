@@ -21,6 +21,8 @@ class EvaluationTests(unittest.TestCase):
         changed.loc[s.h12.eq("test"),"RF_TU_h12"]+=5
         b,q=evaluate_one(f,changed,s,"RF_TU",12,2)
         self.assertEqual(a["winner"],b["winner"])
-        self.assertEqual(a["development"],b["development"])
-        pd.testing.assert_frame_equal(p.drop(columns="observed"),q.drop(columns="observed"))
+        for name in a["development"]:
+            for metric in a["development"][name]:
+                self.assertAlmostEqual(a["development"][name][metric],b["development"][name][metric],places=10)
+        pd.testing.assert_frame_equal(p.drop(columns="observed"),q.drop(columns="observed"),check_exact=False,rtol=1e-10,atol=1e-10)
         self.assertTrue(p.ml_physics_projected.between(0,100).all())

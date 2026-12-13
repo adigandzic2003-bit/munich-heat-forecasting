@@ -1,0 +1,19 @@
+# V2 scientific report — interim, not submission-ready
+
+## Research question and design
+Can hourly Munich-Stadt temperature and relative humidity at leads 1–12 be predicted from historical observations, and do physics-guided features improve skill relative to matched conventional ML? Two stations (03379, 01262), UTC reference hours, 2009–2025. Historical DWD revisions are not operational issue-time vintages. Assumed delays 1, 2, 6 hours. Train through 2019, validation through 2022, retrospective test through 2025; strict label availability embargo. V1 overlapping periods previously inspected, so no claim of untouched prospective evidence.
+
+## Verified technical evidence
+WP03 pinned archive: 14 ZIPs, 17,719,739 bytes. WP04 metadata audit run 49105841415 passed; 148,769 common valid core hours. WP05 run 49106639360 passed after station ordering correction; 298,032 station-hour grid rows. These establish technical integrity, not complete meteorological validity.
+WP06/07 run 49106791752 failed mixed timezone boundaries; corrected cb55441. Rerun 49107128013 failed because broad test discovery imported sklearn in a staging environment without it. Separate feature and physics test discovery now used.
+WP08–11 run 49107027339 passed synthetic unit tests and smoke test. Later run 49107128009 failed exact equality on floating-point model metrics (difference around 1e-15); single-thread forest and numerical tolerance 1e-10 added. No real model trained or score reported.
+WP12–14 run 49107211485 passed four unit tests and local HTTP smoke, and produced a one-off DWD probe artifact. Source freshness not independently verified. Demo intervals illustrative only; actual forecast endpoint returns 503.
+
+## Methods and limitations
+Core temperature and humidity only. Missing observations and sentinels distinguished; no label imputation. Optional groups quarantined. Exploratory 8 °C hourly jump flags are not deletion criteria. Exact observation time semantics, historical revisions, station relocation/instrument changes and real publication latency limit interpretation. Models: persistence, hour-of-day climatology, Ridge, RF, HGB; fixed candidate settings; matched physics ablation; late validation residual intervals and UTC day-block bootstrap. Serial dependence can invalidate nominal interval coverage; selected-family backtests are diagnostic. Airport incremental ablation, hour-of-year climatology, paired uncertainty for differences, model persistence and optional target outputs remain incomplete relative to original design.
+
+## Reproduction (from repository root)
+Use Python 3.11 and pinned workflow dependencies. The staging workflow checks out pinned archive d2ee1fe1397f424049296823f37c1dd0f397a099 under archived/. Run staging builder, retrospective core builder, feature artifact builder in order as specified in .github/workflows/hourly-staging.yml. Run python scripts/hourly_ml_evaluation.py --synthetic --smoke --out synthetic_results for nonempirical smoke. Run python scripts/hourly_product.py --port 8000 for local demo. For an acceptance diagnostic copy core_manifest.json, features/manifest.json, synthetic/results.json and source_probe.json into a dedicated evidence directory and run python scripts/hourly_acceptance.py --evidence evidence --out acceptance.json. --require-release intentionally exits nonzero. This checks presence and selected metadata, not full cryptographic provenance or all scientific gates.
+
+## Conclusion
+The prototype and technical workflow exist. There is no empirical evidence yet that physics guidance improves hourly prediction, nor a deployable forecast. Do not present synthetic numbers as results. Release remains blocked pending scientific and operational gates, instructor scope approval, and outstanding V1 corrected rerun. No automatic merge into main.

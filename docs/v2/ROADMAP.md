@@ -16,7 +16,7 @@
 | 12 | Live DWD integration | observed freshness, source delay, missing-data behavior | Source probe implemented; evidence pending |
 | 13 | Inference/API | versioned forecast schema and tests | Demo API implemented; real inference blocked |
 | 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Local demo implemented; CI pending |
-| 15 | Acceptance/report | end-to-end verification and handoff | Pending |
+| 15 | Acceptance/report | end-to-end verification and handoff | Interim report and fail-closed diagnostic implemented; final acceptance open |
 
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
 
@@ -53,3 +53,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: WP08–11 synthetic-only evaluation harness, tests and CI committed. Real fitting disabled; see WP08_WP11_PROTOCOL.md. No empirical scores claimed.
 
 2026-12-13: Phase 3 synthetic CI 49107027339 passed. Phase 2 real export CI 49106791752 failed mixed timezone boundaries; corrected cb55441, rerun pending. WP12–14 source probe, versioned demo API, dashboard and tests implemented, CI pending. No production inference or deployment. See WP12_WP14_PRODUCT.md.
+
+2026-12-13 WP15: inspected runs 49107128009 (floating-point exact equality failure), 49107128013 (sklearn missing in staging test discovery), 49107211485 (product tests and HTTP smoke passed). Scoped staging test discovery and made ML numeric regression tolerance explicit; reruns pending. Interim scientific report and fail-closed acceptance diagnostic added. No scientific or production release, no main merge.

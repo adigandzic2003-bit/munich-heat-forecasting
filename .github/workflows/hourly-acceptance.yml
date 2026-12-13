@@ -1,0 +1,29 @@
+name: V2 final acceptance diagnostic
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_acceptance.py','tests/test_hourly_acceptance.py','.github/workflows/hourly-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_acceptance.py
+      - run: |
+          mkdir -p evidence
+          python scripts/hourly_acceptance.py --evidence evidence --out acceptance.json
+          if python scripts/hourly_acceptance.py --evidence evidence --out acceptance.json --require-release; then
+            echo "Unexpected release"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-diagnostic-not-release
+          path: acceptance.json

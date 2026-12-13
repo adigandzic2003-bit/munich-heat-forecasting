@@ -16,7 +16,7 @@ except ImportError:
 def models():
     return {
         "ridge": lambda: make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True),StandardScaler(),Ridge(alpha=10)),
-        "forest": lambda: make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True),RandomForestRegressor(n_estimators=24,max_depth=10,min_samples_leaf=8,n_jobs=2,random_state=42)),
+        "forest": lambda: make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True),RandomForestRegressor(n_estimators=24,max_depth=10,min_samples_leaf=8,n_jobs=1,random_state=42)),
         "hist": lambda: HistGradientBoostingRegressor(max_iter=60,max_leaf_nodes=15,random_state=42),
     }
 
