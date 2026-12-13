@@ -1,0 +1,31 @@
+name: V2 product prototype
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_live.py','scripts/hourly_product.py','scripts/hourly_dashboard.html','tests/test_hourly_product.py','.github/workflows/hourly-product.yml']
+permissions:
+  contents: read
+jobs:
+  product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_hourly_product.py
+      - run: |
+          python scripts/hourly_product.py --port 8000 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/api/v1/demo
+          curl -fsS http://127.0.0.1:8000/
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/v1/forecast)" = 503
+      - run: python scripts/hourly_live.py > source_probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dwd-source-probe
+          path: source_probe.json

@@ -13,9 +13,9 @@
 | 09 | ML training | reproducible train-only preprocessing, frozen selection | Synthetic harness implemented; CI pending |
 | 10 | Physics-guided ML | matched ablations, constraint tests | Synthetic matched ablation implemented; CI pending |
 | 11 | Scientific evaluation | per-horizon metrics, uncertainty, calibration, limitations | Synthetic evaluation implemented; CI pending |
-| 12 | Live DWD integration | observed freshness, source delay, missing-data behavior | Pending |
-| 13 | Inference/API | versioned forecast schema and tests | Pending |
-| 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Pending |
+| 12 | Live DWD integration | observed freshness, source delay, missing-data behavior | Source probe implemented; evidence pending |
+| 13 | Inference/API | versioned forecast schema and tests | Demo API implemented; real inference blocked |
+| 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Local demo implemented; CI pending |
 | 15 | Acceptance/report | end-to-end verification and handoff | Pending |
 
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
@@ -51,3 +51,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: Corrected WP04/05 staging workflow 49106639360 succeeded (previous 49106627200 failed). WP06/07 integrated retrospective physics/calendar features and separate feature/target/split artifacts for three delay scenarios implemented; CI pending. See WP06_WP07_INTEGRATION.md. Semantic gate remains open; no fitting.
 
 2026-12-13: WP08–11 synthetic-only evaluation harness, tests and CI committed. Real fitting disabled; see WP08_WP11_PROTOCOL.md. No empirical scores claimed.
+
+2026-12-13: Phase 3 synthetic CI 49107027339 passed. Phase 2 real export CI 49106791752 failed mixed timezone boundaries; corrected cb55441, rerun pending. WP12–14 source probe, versioned demo API, dashboard and tests implemented, CI pending. No production inference or deployment. See WP12_WP14_PRODUCT.md.
