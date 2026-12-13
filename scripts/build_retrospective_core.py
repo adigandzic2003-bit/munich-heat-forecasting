@@ -18,8 +18,9 @@ def build_core(staging, index=None):
         raise ValueError("station identity or duplicate key")
     expected = pd.MultiIndex.from_product([STATIONS, index], names=keys)
     raw = staging.set_index(keys).sort_index()
-    if not raw.index.equals(expected):
+    if not raw.index.equals(expected.sort_values()):
         raise ValueError("incomplete or unexpected reference grid")
+    raw = raw.reindex(expected)
     present = raw["air_temperature__row_present"]
     if not pd.api.types.is_bool_dtype(present) or present.isna().any():
         raise ValueError("invalid presence flag")
