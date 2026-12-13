@@ -1,5 +1,17 @@
 {
-  "status": "PENDING",
+  "status": "REVIEWED_RETROSPECTIVE_CORE_APPROVED",
   "operational_ready": false,
-  "reason": "WP04/05 scientific review not yet complete; exact feature manifest approval absent"
+  "approved_by": "Project owner authorization; AI-assisted technical review, not instructor or independent meteorologist approval",
+  "scope": "Exploratory retrospective reference-hour temperature and relative humidity only, two stations, assumed delays 1/2/6 hours; no operational claims",
+  "feature_manifest_sha256": "c76299849f5b0c408292fd9f353f6d993f73df3ad5f7c804d8a6e555bba4ae1a",
+  "core_sha256": "775b83cd4186b546d0c007f78e5ce4cd88dd6c6c6fc6b5a916f4c8abeaccffb9",
+  "source_run_id": 49108151666,
+  "source_artifact_id": 16673961304,
+  "source_archive_sha256": "4861f3b7afbe5136306f21bfcc9ed2140b7e7d79186a77ef78a4617e36cabebe",
+  "limitations": [
+    "Exact within-hour averaging convention remains unresolved; use nominal UTC labels only",
+    "Historical publication latency and revisions unknown; delays are hypothetical",
+    "44 flagged station-hours retained; 18 weak or opposing peer evidence, not individually meteorologically validated",
+    "Course scope and operational release remain pending"
+  ]
 }

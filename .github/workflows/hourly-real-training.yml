@@ -1,8 +1,12 @@
 name: V2 retrospective cloud training
 on:
   workflow_dispatch:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['docs/v2/core_release.json']
 permissions:
   contents: read
+  actions: read
 jobs:
   prepare:
     if: github.ref == 'refs/heads/v2/hourly-weather-forecasting'
@@ -14,19 +18,19 @@ jobs:
           persist-credentials: false
       - run: |
           python -c "import json; assert json.load(open('docs/v2/core_release.json'))['status']=='REVIEWED_RETROSPECTIVE_CORE_APPROVED', 'Scientific release pending'"
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: d2ee1fe1397f424049296823f37c1dd0f397a099
-          path: archived
-          persist-credentials: false
+          name: hourly-staging
+          run-id: 49108151666
+          github-token: ${{ github.token }}
+          path: approved_source
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install pandas==2.2.3 numpy==1.26.4 pyarrow==19.0.1 scikit-learn==1.6.1
-      - run: python scripts/build_hourly_staging.py archived/research-archive/2026-12-11/hourly docs/v2/hourly_source_manifest.json hourly_staging
-      - run: python scripts/build_retrospective_core.py hourly_staging/station_hour_staging.parquet hourly_staging/core
-      - run: python scripts/build_hourly_feature_artifacts.py hourly_staging/core/retrospective_core.parquet features
-      - run: python -c "from scripts.hourly_real_training import require_release; require_release('features','docs/v2/core_release.json')"
+      - run: mv approved_source/features features
+      - run: |
+          python -c "from scripts.hourly_real_training import require_release,load_bundle; require_release('features','docs/v2/core_release.json'); [load_bundle('features',d) for d in (1,2,6)]"
       - uses: actions/upload-artifact@v4
         with:
           name: approved-features
@@ -63,4 +67,4 @@ jobs:
         with:
           name: model-${{ matrix.delay }}-${{ matrix.field }}-${{ matrix.horizon }}
           path: result/
-          retention-days: 7
+          retention-days: 3

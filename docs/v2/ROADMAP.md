@@ -19,8 +19,8 @@
 | 15 | Acceptance/report | end-to-end verification and handoff | Interim report and fail-closed diagnostic implemented; final acceptance open |
 
 | 16 | Technical Stabilization | integrated dependencies and regression tests | In progress |
-| 17 | Final Data Acceptance | reviewed semantics and anomaly evidence | In progress; release pending |
-| 18 | Real Model Training | approved features, 72 cloud experiments, models | Gated workflow implemented; no real fitting |
+| 17 | Final Data Acceptance | reviewed semantics and anomaly evidence | Bounded retrospective release approved; broader semantics open |
+| 18 | Real Model Training | approved features, 72 cloud experiments, models | Approved artifact pinned; training requested by push |
 | 19 | Scientific Evaluation | paired ablations and empirical report | Partial implementation |
 | 20 | Product Integration | real inference and timely source | Open |
 | 21 | Deployment and E2E | verified integrated release | Open |
@@ -69,3 +69,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP17: contextual jump review, exact flag reconciliation and regression tests added to pinned archive staging CI. All observations retained; scientific release remains pending. New CI not yet verified.
 
 2026-12-13: WP17 run 49108151666 / job 151061472327 passed 23 tests and full feature export. 44 flags: 6 concurrent strong, 20 same-direction peer support, 18 weak/opposing; zero deletions. WP18/19 local-only matched ablation and paired day-block uncertainty implemented; fresh CI pending. Scientific release remains pending, no actual training.
+
+2026-12-13: reviewed exact artifact 16673961304 and nine feature hashes, latest synthetic CI passed. Owner-authorized bounded retrospective release recorded; unresolved within-hour convention and anomaly sensitivity remain limitations. Push-triggered training uses exact artifact; execution pending. Live/instructor approval not granted.
