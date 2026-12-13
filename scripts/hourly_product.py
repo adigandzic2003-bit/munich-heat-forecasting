@@ -4,7 +4,7 @@ import math
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 try:
     from .hourly_live import probe
 except ImportError:
@@ -28,6 +28,7 @@ def forecast(mode="real",now=None):
                 "interval_type":"illustrative_not_calibrated","forecasts":rows}
 
 class Handler(BaseHTTPRequestHandler):
+    replay = None
     def send_json(self,status,payload):
         self.respond(status,json.dumps(payload,allow_nan=False).encode(),"application/json")
     def respond(self,status,body,content_type):
@@ -42,6 +43,15 @@ class Handler(BaseHTTPRequestHandler):
         if path=="/":
             self.respond(200,Path(__file__).with_name("hourly_dashboard.html").read_bytes(),"text/html; charset=utf-8")
         elif path=="/api/v1/demo": self.send_json(*forecast("demo"))
+        elif path=="/api/v1/replay":
+            if self.replay is None:
+                self.send_json(503,{"status":"blocked","reason":"Trusted retrospective models not configured","forecasts":[]})
+            else:
+                try:
+                    query=parse_qs(urlsplit(self.path).query)
+                    self.send_json(200,self.replay.predict(query.get("issue",[None])[0]))
+                except (ValueError,TypeError):
+                    self.send_json(400,{"status":"invalid_issue","forecasts":[]})
         elif path=="/api/v1/forecast": self.send_json(*forecast())
         elif path=="/api/v1/health": self.send_json(200,{"status":"research_demo","production_ready":False})
         elif path=="/api/v1/source": self.send_json(200,probe())
@@ -50,5 +60,15 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8000)
+    p.add_argument("--features");p.add_argument("--experiments")
+    p.add_argument("--approval",default="docs/v2/core_release.json")
+    p.add_argument("--delay",type=int,choices=[1,2,6],default=2)
     args=p.parse_args()
+    if bool(args.features)!=bool(args.experiments): p.error("provide both trusted features and experiments")
+    if args.features:
+        try:
+            from .hourly_replay import Replay
+        except ImportError:
+            from hourly_replay import Replay
+        Handler.replay=Replay(args.features,args.experiments,args.approval,args.delay)
     ThreadingHTTPServer(("127.0.0.1",args.port),Handler).serve_forever()

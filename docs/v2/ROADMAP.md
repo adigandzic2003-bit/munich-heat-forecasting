@@ -22,7 +22,7 @@
 | 17 | Final Data Acceptance | reviewed semantics and anomaly evidence | Bounded retrospective release approved; broader semantics open |
 | 18 | Real Model Training | approved features, 72 cloud experiments, models | Approved artifact pinned; training requested by push |
 | 19 | Scientific Evaluation | paired ablations and empirical report | Partial implementation |
-| 20 | Product Integration | real inference and timely source | Open |
+| 20 | Product Integration | real inference and timely source | Retrospective replay implemented; live source open |
 | 21 | Deployment and E2E | verified integrated release | Open |
 | 22 | Final Code Acceptance | code freeze, reproducibility archive | Open |
 
@@ -73,3 +73,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: reviewed exact artifact 16673961304 and nine feature hashes, latest synthetic CI passed. Owner-authorized bounded retrospective release recorded; unresolved within-hour convention and anomaly sensitivity remain limitations. Push-triggered training uses exact artifact; execution pending. Live/instructor approval not granted.
 
 2026-12-13: cloud training run 49108571415 preparation succeeded; four training jobs observed running. WP19 aggregation of all 72 hash-checked artifacts, paired comparisons and result plots implemented independently. Manual evaluation workflow prepared; workflow dispatch availability on non-default branch not verified. No results claimed.
+
+2026-12-13 WP20: observed one completed training experiment, four active and 67 queued in run 49108571415. Added trusted retrospective model replay, API/dashboard mode and synthetic artifact roundtrip test. Real model integration and CI pending; live route stays blocked.
