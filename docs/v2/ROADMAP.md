@@ -71,3 +71,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: WP17 run 49108151666 / job 151061472327 passed 23 tests and full feature export. 44 flags: 6 concurrent strong, 20 same-direction peer support, 18 weak/opposing; zero deletions. WP18/19 local-only matched ablation and paired day-block uncertainty implemented; fresh CI pending. Scientific release remains pending, no actual training.
 
 2026-12-13: reviewed exact artifact 16673961304 and nine feature hashes, latest synthetic CI passed. Owner-authorized bounded retrospective release recorded; unresolved within-hour convention and anomaly sensitivity remain limitations. Push-triggered training uses exact artifact; execution pending. Live/instructor approval not granted.
+
+2026-12-13: cloud training run 49108571415 preparation succeeded; four training jobs observed running. WP19 aggregation of all 72 hash-checked artifacts, paired comparisons and result plots implemented independently. Manual evaluation workflow prepared; workflow dispatch availability on non-default branch not verified. No results claimed.
