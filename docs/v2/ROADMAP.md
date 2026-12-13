@@ -5,10 +5,10 @@
 | 01 | Research design & repository setup | isolated branch, design, config, ledger | Complete (documentation only) |
 | 02 | Hourly feasibility | station/group archive availability, actual coverage and schema report | Complete — feasibility only |
 | 03 | Acquisition | raw ZIP archive, SHA-256, retrieval manifest | Complete — exact archive verified | 
-| 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Structural audit passed — semantic gate open |
-| 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging and typed core diagnostic verified — semantic acceptance pending |
+| 04 | Independent quality audit | raw consistency, gaps, duplicates, metadata, anomaly report | Structural and core metadata audits passed — exact measurement convention and optional semantics open |
+| 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging, typed core and real feature alignment verified — semantic acceptance pending |
 | 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics and solar geometry: six tests passed — real-data integration pending |
-| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype — synthetic CI passed; real reconciliation pending |
+| 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype — synthetic CI and real alignment diagnostic passed; full artifact and semantic acceptance pending |
 | 08 | Baselines | development scores and common sample manifest | Pending |
 | 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
 | 10 | Physics-guided ML | matched ablations, constraint tests | Pending |
@@ -43,3 +43,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-11 WP05: commit d3fbf1a, workflow 48824973295, job 150123611999: successful real-data typed diagnostic and Parquet roundtrip for 298032 station-hour rows. City TT_TU valid 148916, absent 1, sentinel 99; city RF_TU valid 148883, absent 1, sentinel 132; airport TT_TU and RF_TU each valid 148902, absent 0, sentinel 114. Counts independently checked in CI logs. This is diagnostic only; WP04 semantic gate and WP07 real-feature reconciliation remain open. No fitting.
 
 2026-12-11 WP07: commit 1ea2fb514f391f12e1dcbbab62a85134edd79636 adds real-data diagnostic reconciliation against the typed Parquet, lag-zero alignment, all 24 targets for each of three assumed delays, and future perturbation invariance. Staging push workflow requested by path trigger; no run visible at first lookup. Execution and numerical evidence pending; semantic gate unchanged, no fitting.
+
+2026-12-13 WP04/WP05 continuation: metadata audit implementation 31693d0, tests b19dbef, CI bdf9c00, semantic review 45d11c5. Run 49105841415 / job 151054140951 completed successfully; logs independently confirm 2 original quality tests and 3 new metadata tests passed, CORE_METADATA_VERIFIED for the pinned 2009–2025 core archives, and COMMON_CORE 148769. Both stations use UTC SYNOP-derived temperature/humidity at 2 m during the study period; instrument and location changes documented. Run 48829549087 / job 150139899221 logs additionally confirm 298032 typed rows, 72 feature/target alignment checks and 30 staging columns. This is retrospective reference-time evidence, not proof of actual availability or exact within-hour observation semantics. WP04/WP05 remain partial; optional groups quarantined and no model fitting. Next: verify observation time convention and contextual anomaly handling; freeze a bounded retrospective core dataset contract before fitting.
