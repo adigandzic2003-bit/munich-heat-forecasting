@@ -23,3 +23,5 @@ Original Metadaten_Parameter_tu_stunde_*.txt, Metadaten_Geraete_*.txt and Metada
 New reproducible metadata gate: scripts/audit_core_metadata.py and tests/test_core_metadata.py verify the pinned archive hashes, continuous calendar-day coverage, UTC source convention, units, station identity, sensor height and geographic history. CI run 49105841415 triggered; result pending at documentation time.
 
 WP05/WP07 diagnostic run 48829549087 / job 150139899221 independently inspected: CORE_TYPED_DIAGNOSTIC_VERIFIED 298032; FEATURE_ALIGNMENT_DIAGNOSTIC_VERIFIED 72 (2 fields × 12 horizons × 3 delays); STAGING_VERIFIED 298032 30. This closes that specific real-data alignment check, not the entire semantic gate.
+
+Verification update 2026-12-13: run 49105841415 / job 151054140951 completed successfully. Logs confirm 2 original and 3 metadata tests passed, CORE_METADATA_VERIFIED and COMMON_CORE 148769. Exact observation convention and contextual anomaly handling remain open; no training authorization.
