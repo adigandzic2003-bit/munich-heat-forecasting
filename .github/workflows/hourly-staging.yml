@@ -2,7 +2,7 @@ name: V2 hourly staging
 on:
   push:
     branches: ['v2/hourly-weather-forecasting']
-    paths: ['scripts/build_hourly_staging.py', '.github/workflows/hourly-staging.yml']
+    paths: ['scripts/build_hourly_staging.py', 'scripts/build_retrospective_core.py', 'tests/test_retrospective_core.py', '.github/workflows/hourly-staging.yml']
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,8 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas==2.2.3 pyarrow==19.0.1
       - run: python scripts/build_hourly_staging.py archived/research-archive/2026-12-11/hourly docs/v2/hourly_source_manifest.json hourly_staging
+      - run: python -m unittest discover -s tests -p test_retrospective_core.py
+      - run: python scripts/build_retrospective_core.py hourly_staging/station_hour_staging.parquet hourly_staging/core
       - uses: actions/upload-artifact@v4
         if: always()
         with:
