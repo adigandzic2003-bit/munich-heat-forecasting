@@ -1,0 +1,7 @@
+# WP08–11 synthetic evaluation protocol
+Real-data training is explicitly disabled pending WP04/05 scientific release and WP06/07 acceptance. Synthetic results are not weather skill evidence.
+WP08: persistence and target-hour climatology fitted on training only. Common evaluation rows require observed target and persistence; record counts.
+WP09: fixed Ridge, random forest and histogram gradient boosting candidates, train-only preprocessing, family selected by early validation MAE, no refit or test tuning.
+WP10: matched family, identical train/test rows, exclude dewpoint/vapor pressure/solar/daylight for plain model; retain calendar season features in both. Report raw and bounded humidity predictions. No claim that constraints improve skill.
+WP11: late validation residual intervals, empirical test coverage and width, per-horizon MAE/RMSE/bias, UTC day-block bootstrap MAE intervals (dependence across days remains), expanding training-window diagnostic using selected family, separate predictions. Residual interval coverage is not guaranteed under temporal dependence. Early/late validation boundary embargo includes assumed label delay.
+Smoke covers two horizons, both variables, one delay. Full synthetic mode covers 12 horizons, both variables and three delays. Actual DWD execution, empirical scores, final model persistence, independently selected nested backtests and scientific report remain pending. No changes to main.

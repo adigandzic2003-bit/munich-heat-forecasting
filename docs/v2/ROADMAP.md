@@ -9,10 +9,10 @@
 | 05 | Unified dataset | UTC station-hour Parquet, verified joins, reconciliation | Staging, typed core and real feature alignment verified — semantic acceptance pending |
 | 06 | Meteorological knowledge | documented equations/rules and unit tests | Core physics and solar geometry: six tests passed — real-data integration pending |
 | 07 | Features and targets | 12 horizons, availability-aware split and future perturbation tests | Core prototype — synthetic CI and real alignment diagnostic passed; full artifact and semantic acceptance pending |
-| 08 | Baselines | development scores and common sample manifest | Pending |
-| 09 | ML training | reproducible train-only preprocessing, frozen selection | Pending |
-| 10 | Physics-guided ML | matched ablations, constraint tests | Pending |
-| 11 | Scientific evaluation | per-horizon metrics, uncertainty, calibration, limitations | Pending |
+| 08 | Baselines | development scores and common sample manifest | Synthetic harness implemented; CI pending |
+| 09 | ML training | reproducible train-only preprocessing, frozen selection | Synthetic harness implemented; CI pending |
+| 10 | Physics-guided ML | matched ablations, constraint tests | Synthetic matched ablation implemented; CI pending |
+| 11 | Scientific evaluation | per-horizon metrics, uncertainty, calibration, limitations | Synthetic evaluation implemented; CI pending |
 | 12 | Live DWD integration | observed freshness, source delay, missing-data behavior | Pending |
 | 13 | Inference/API | versioned forecast schema and tests | Pending |
 | 14 | Dashboard | 12-hour display with units, freshness, uncertainty | Pending |
@@ -49,3 +49,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13: Added bounded retrospective core export, per-field quality status, contextual jump flags, regression tests and pinned archive CI integration. Execution pending; semantic gate remains open. See WP05_CORE_CONTRACT.md. No fitting.
 
 2026-12-13: Corrected WP04/05 staging workflow 49106639360 succeeded (previous 49106627200 failed). WP06/07 integrated retrospective physics/calendar features and separate feature/target/split artifacts for three delay scenarios implemented; CI pending. See WP06_WP07_INTEGRATION.md. Semantic gate remains open; no fitting.
+
+2026-12-13: WP08–11 synthetic-only evaluation harness, tests and CI committed. Real fitting disabled; see WP08_WP11_PROTOCOL.md. No empirical scores claimed.

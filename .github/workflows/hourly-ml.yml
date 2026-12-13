@@ -1,0 +1,29 @@
+name: V2 synthetic ML evaluation
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_ml_evaluation.py','tests/test_hourly_ml_evaluation.py','.github/workflows/hourly-ml.yml','scripts/build_hourly_feature_artifacts.py']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.6.1
+      - run: python -m unittest discover -s tests -p test_hourly_ml_evaluation.py
+        env:
+          OMP_NUM_THREADS: '2'
+      - run: python scripts/hourly_ml_evaluation.py --synthetic --smoke --out synthetic_results
+        env:
+          OMP_NUM_THREADS: '2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-ml-not-research-evidence
+          path: synthetic_results/
