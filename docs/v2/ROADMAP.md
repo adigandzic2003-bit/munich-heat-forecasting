@@ -24,7 +24,7 @@
 | 19 | Scientific Evaluation | paired ablations and empirical report | Partial implementation |
 | 20 | Product Integration | real inference and timely source | Retrospective replay implemented; live source open |
 | 21 | Deployment and E2E | verified integrated release | Container and HTTP smoke implemented; real replay pending |
-| 22 | Final Code Acceptance | code freeze, reproducibility archive | Open |
+| 22 | Final Code Acceptance | code freeze, reproducibility archive | Evidence inventory and acceptance workflow implemented; final release pending |
 
 Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before deployment claims; WP12–15 before release. If a gate fails, log the blocker and continue only independent tasks. Never fabricate empirical evidence. No automatic merge into main. Course scope extension awaiting instructor feedback. V1 corrected real-data rerun remains outstanding independently of V2.
 
@@ -77,3 +77,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP20: observed one completed training experiment, four active and 67 queued in run 49108571415. Added trusted retrospective model replay, API/dashboard mode and synthetic artifact roundtrip test. Real model integration and CI pending; live route stays blocked.
 
 2026-12-13 WP21: product CI 49108868681 succeeded; training run 49108571415 shows 2/72 completed, 4 active, 66 queued. Added non-root Docker runtime, pinned runtime requirements and HTTP acceptance checks, CI pending. No public deployment; actual model replay and browser acceptance remain open.
+
+2026-12-13 WP22: 12/72 real experiments succeeded, 4 active, 56 queued. Product CI 49108976582 passed. Docker CI 49108976588 built image but HTTP startup reset (curl 56); corrected readiness retry, rerun pending. Added final inventory and push-triggered evaluation/replay workflow, final checklist and V2 README links. No freeze or final release.

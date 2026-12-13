@@ -1,5 +1,8 @@
 name: V2 retrospective evaluation
 on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['docs/v2/evaluation_run.json']
   workflow_dispatch:
     inputs:
       run_id:
@@ -20,15 +23,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas==2.2.3 matplotlib==3.10.0
+      - run: pip install -r requirements-hourly.txt matplotlib==3.10.0
       - run: python -m unittest discover -s tests -p test_aggregate_hourly_results.py
+      - id: source
+        env:
+          REQUESTED_RUN: ${{ inputs.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=${REQUESTED_RUN:-$(python -c 'import json; print(json.load(open("docs/v2/evaluation_run.json"))["run_id"])')}
+          test "$RUN_ID" = 49108571415
+          gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq '.conclusion' | grep -x success
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           pattern: model-*
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ steps.source.outputs.run_id }}
           github-token: ${{ github.token }}
           path: experiments
       - run: python scripts/aggregate_hourly_results.py --root experiments --out evaluation
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-features
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: features
+      - run: python -m scripts.hourly_final_inventory --features features --experiments experiments --out evaluation/final_inventory.json
+      - run: |
+          python scripts/hourly_product.py --features features --experiments experiments --delay 2 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8000/api/v1/health
+          python scripts/check_hourly_http.py --replay
       - uses: actions/upload-artifact@v4
         with:
           name: retrospective-evaluation

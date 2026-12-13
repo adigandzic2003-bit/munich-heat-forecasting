@@ -1,5 +1,7 @@
 # Munich Heat-Event Forecasting (Topic P4)
 
+**V2 hourly research extension:** see [roadmap](docs/v2/ROADMAP.md), [retrospective release scope](docs/v2/WP17_RETROSPECTIVE_RELEASE.md), [container instructions](docs/v2/WP21_DEPLOYMENT.md), and [final acceptance checklist](docs/v2/WP22_FINAL_ACCEPTANCE.md). The hourly extension is not a live forecast; the remainder of this README describes V1.
+
 A reproducible, laptop-scale project for the TUM course *Programming in Python for Business and Life Science Analytics* (winter 2026/27). We use **historical** DWD daily weather observations to study prediction of tomorrow's maximum temperature and 30°C hot-day events in Munich.
 
 > **Research prototype only.** Daily observation archives are NOT archived operational forecasts. The assumed observation reporting lag is explicit, but actual operational release latencies remain unverified. Do not use this as a public weather-warning service.

@@ -17,5 +17,5 @@ jobs:
       - run: |
           docker run -d --name weather-research -p 127.0.0.1:8000:8000 weather-research
           trap 'docker logs weather-research; docker rm -f weather-research' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/api/v1/health
+          curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8000/api/v1/health
           python scripts/check_hourly_http.py
