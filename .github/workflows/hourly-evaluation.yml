@@ -23,8 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements-hourly.txt matplotlib==3.10.0
+      - run: pip install -r requirements-hourly.txt matplotlib==3.10.0 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests -p test_aggregate_hourly_results.py
+      - run: python -m unittest discover -s tests -p test_hourly_final_inventory.py
       - id: source
         env:
           REQUESTED_RUN: ${{ inputs.run_id }}
@@ -54,6 +56,7 @@ jobs:
           trap 'kill "$PID" || true' EXIT
           curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:8000/api/v1/health
           python scripts/check_hourly_http.py --replay
+          python scripts/check_hourly_browser.py --replay --out evaluation/browser
       - uses: actions/upload-artifact@v4
         with:
           name: retrospective-evaluation

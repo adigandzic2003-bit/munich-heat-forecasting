@@ -79,3 +79,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP21: product CI 49108868681 succeeded; training run 49108571415 shows 2/72 completed, 4 active, 66 queued. Added non-root Docker runtime, pinned runtime requirements and HTTP acceptance checks, CI pending. No public deployment; actual model replay and browser acceptance remain open.
 
 2026-12-13 WP22: 12/72 real experiments succeeded, 4 active, 56 queued. Product CI 49108976582 passed. Docker CI 49108976588 built image but HTTP startup reset (curl 56); corrected readiness retry, rerun pending. Added final inventory and push-triggered evaluation/replay workflow, final checklist and V2 README links. No freeze or final release.
+
+2026-12-13 WP22 continuation: 13/72 training experiments succeeded, 4 active, 55 queued. Corrected Docker run 49109302441 in progress. Added automated Chromium desktop/mobile checks and screenshots to demo and real replay workflows; actual verification pending.
