@@ -1,0 +1,20 @@
+name: V2 candidate live inference
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_live_inference.py','tests/test_hourly_live_inference.py','.github/workflows/hourly-live-inference.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-hourly.txt
+      - run: python -m unittest discover -s tests -p test_hourly_live_inference.py

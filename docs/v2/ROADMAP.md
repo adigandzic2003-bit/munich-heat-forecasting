@@ -27,7 +27,7 @@
 | 22 | Final Code Acceptance | code freeze, reproducibility archive | Evidence inventory and acceptance workflow implemented; final release pending |
 
 | 23 | Live Data Engineering | source audit, overlap, observed availability | Candidate audit implemented; CI and prospective gate pending |
-| 24 | Live ML Inference | validated features and model output | Planned |
+| 24 | Live ML Inference | validated features and model output | Offline candidate inference implemented; actual source and model acceptance pending |
 | 25 | Cloud Infrastructure & Automation | free KV/Worker and hourly workflow | Planned |
 | 26 | KitePages Dashboard | bilingual live UI and freshness | Planned |
 | 27 | Deployment & Final Acceptance | public E2E and cost validation | Planned |
@@ -89,3 +89,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP22 continuation: 13/72 training experiments succeeded, 4 active, 55 queued. Corrected Docker run 49109302441 in progress. Added automated Chromium desktop/mobile checks and screenshots to demo and real replay workflows; actual verification pending.
 
 2026-12-13 final audit: Docker rerun 49109302441 passed; browser run 49109404392 failed unsupported Ubuntu 26.04. Pin browser runners to Ubuntu 24.04; align runtime dependencies to successful training job 151062943630 log. Add complete matrix and tamper rejection tests to regular ML CI. 20/72 training jobs successful, four active, 48 queued. Fresh CI pending; no final release.
+
+2026-12-13 WP24: reusable historical feature functions, strict complete 25-hour cutoff, trusted model provenance and 12-hour candidate JSON output added. Publication disabled. Synthetic CI pending. Prior stabilization ML/product/Docker-browser runs 49109629510/527/542 passed; WP23 audit 49111194407 in progress.
