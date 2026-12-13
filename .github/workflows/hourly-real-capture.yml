@@ -1,0 +1,48 @@
+name: V2 real capture model integration
+on:
+  push:
+    branches: ['v2/hourly-weather-forecasting']
+    paths: ['scripts/hourly_real_capture.py','.github/workflows/hourly-real-capture.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-hourly.txt
+      - run: python -m unittest discover -s tests -p test_hourly_live_inference.py
+      - name: Verify pinned successful sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 49112894703 49111538918; do
+            gh api repos/${{ github.repository }}/actions/runs/$id --jq .conclusion | grep -x success
+          done
+          gh api repos/${{ github.repository }}/actions/artifacts/16675517080 --jq .digest | grep -x sha256:6a3375171146bde0ff9089609c8eca7f837b18fb9b4616371745ae23830c023a
+          gh api repos/${{ github.repository }}/actions/artifacts/16674663797 --jq .digest | grep -x sha256:f1eae5e19dd8250571296ee496b36da1b0c2bf97837ee82549c23c5b02334ddf
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-live-bridge
+          run-id: 49112894703
+          github-token: ${{ github.token }}
+          path: capture
+      - uses: actions/download-artifact@v4
+        with:
+          name: retrospective-training-preservation
+          run-id: 49111538918
+          github-token: ${{ github.token }}
+          path: archive
+      - run: python -m scripts.hourly_real_capture --capture capture --archive archive --out candidate-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-capture-candidate-forecasts
+          path: candidate-results/
+          retention-days: 90

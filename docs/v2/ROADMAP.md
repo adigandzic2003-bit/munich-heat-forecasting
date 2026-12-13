@@ -20,14 +20,14 @@
 
 | 16 | Technical Stabilization | integrated dependencies and regression tests | In progress |
 | 17 | Final Data Acceptance | reviewed semantics and anomaly evidence | Bounded retrospective release approved; broader semantics open |
-| 18 | Real Model Training | approved features, 72 cloud experiments, models | Approved artifact pinned; training requested by push |
-| 19 | Scientific Evaluation | paired ablations and empirical report | Partial implementation |
+| 18 | Real Model Training | approved features, 72 cloud experiments, models | 72/72 successful; artifacts preserved for 90 days |
+| 19 | Scientific Evaluation | paired ablations and empirical report | Full retrospective evaluation CI passed; scientific interpretation pending |
 | 20 | Product Integration | real inference and timely source | Retrospective replay implemented; live source open |
 | 21 | Deployment and E2E | verified integrated release | Container and HTTP smoke implemented; real replay pending |
 | 22 | Final Code Acceptance | code freeze, reproducibility archive | Evidence inventory and acceptance workflow implemented; final release pending |
 
-| 23 | Live Data Engineering | source audit, overlap, observed availability | Candidate audit implemented; CI and prospective gate pending |
-| 24 | Live ML Inference | validated features and model output | Offline candidate inference implemented; actual source and model acceptance pending |
+| 23 | Live Data Engineering | source audit, overlap, observed availability | Complete real capture and 68 features for all delays in run 49112894703; prospective gate open |
+| 24 | Live ML Inference | validated features and model output | Real captured-input integration workflow requested; live release pending |
 | 25 | Cloud Infrastructure & Automation | free KV/Worker and hourly workflow | Read-only Worker contract implemented; provisioning and scheduled publishing pending |
 | 26 | KitePages Dashboard | bilingual live UI and freshness | Implemented in KitePages commit 3e8d334; deployment verification pending |
 | 27 | Deployment & Final Acceptance | public E2E and cost validation | Training complete; retrospective evaluation triggered; live release blocked |
@@ -97,3 +97,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP27 continuation: evaluation run 49111538918 in progress. Added candidate source bridge with official hourly precedence, minute-50 alignment, conflict detection, complete cutoff windows and real feature generation check. CI pending. No operational approval or paid resources.
 
 2026-12-13: retrospective evaluation 49111538918 passed real replay HTTP/browser tests; preservation artifact 16674663797 and evaluation 16675346066 uploaded for 90 days. Candidate bridge 49111650095 passed tests but city now source timed out and no complete two-station window. Added bounded fetch retries, DWD POI 1–31 condition-code mapping to ten visual categories, independent observation freshness and station checks. Actual feed verification pending; no operational or publication gate override.
+
+2026-12-13: WP24 pinned real source capture 49112894703 and archived models 49111538918. Added integration for all 72 frozen models across 3 delay scenarios, verified raw source hashes, finite features, preserved nominal issue and actual capture times, diagnostic JSON only. CI pending. No new training or live release.
