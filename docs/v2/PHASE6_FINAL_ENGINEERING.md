@@ -9,3 +9,5 @@ WP19: existing evaluation reused; matched local-only ablation and paired improve
 WP20: real inference and reliable near-real-time source remain open.
 WP21: integrated deployment and browser acceptance remain open.
 WP22: final release freeze remains open. No merge into main.
+
+WP17 follow-up: reproducible cross-station contextual review of every flagged temperature jump added. Peer threshold 2 °C is exploratory, not proof of meteorological validity. Retain all flags, export explicit pending dispositions. CI results pending; no scientific release.

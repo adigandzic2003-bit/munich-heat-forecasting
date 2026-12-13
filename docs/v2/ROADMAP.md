@@ -65,3 +65,5 @@ Gates: WP02–05 before training; WP06–07 before modeling; WP08–11 before de
 2026-12-13 WP15: inspected runs 49107128009 (floating-point exact equality failure), 49107128013 (sklearn missing in staging test discovery), 49107211485 (product tests and HTTP smoke passed). Scoped staging test discovery and made ML numeric regression tolerance explicit; reruns pending. Interim scientific report and fail-closed acceptance diagnostic added. No scientific or production release, no main merge.
 
 2026-12-13 Phase 6: verified latest prior CI success, documented DWD reference-time evidence and daily recent archive limitation. Added gated real training matrix and model persistence code. No scientific approval or actual real training. See PHASE6_FINAL_ENGINEERING.md.
+
+2026-12-13 WP17: contextual jump review, exact flag reconciliation and regression tests added to pinned archive staging CI. All observations retained; scientific release remains pending. New CI not yet verified.
